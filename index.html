@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomesch Digital – Curated AI & Robotics Domains</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121827;
+      --surface-2: #192236;
+      --border: #26324d;
+      --text: #f3f6fc;
+      --muted: #9aa7c2;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --gold: #f59e0b;
+      --badge: rgba(59, 130, 246, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 0;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--badge);
+      color: #7fb0ff;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.95rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      max-width: 840px;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 780px;
+      margin-bottom: 30px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .stat-value { font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .stat-label { color: var(--muted); font-size: 0.92rem; }
+
+    /* Portfolio */
+    section { padding: 50px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.65rem; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .section-sub { color: var(--muted); margin-bottom: 22px; font-size: 0.97rem; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .result-count { color: var(--muted); font-size: 0.9rem; }
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+    .domain-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .domain-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .domain-name { font-size: 1.06rem; font-weight: 700; word-break: break-word; }
+    .price-tag {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      background: rgba(59, 130, 246, 0.16);
+      color: #8ab8ff;
+    }
+    .price-tag.offer {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+    .domain-sector { font-size: 0.8rem; color: var(--muted); }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn-buy {
+      flex: 1;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn-buy:hover { background: var(--accent-hover); }
+    .btn-inq {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-inq:hover { border-color: var(--accent); }
+    .load-more-wrap { text-align: center; margin-top: 24px; }
+
+    /* Process */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .step-card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #fff; }
+    .step-card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Form */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      max-width: 680px;
+    }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      font-family: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .submit-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: var(--accent-hover); }
+
+    /* Footer */
+    footer { padding: 48px 0 64px; color: var(--muted); font-size: 0.92rem; }
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+    }
+    footer h3 { color: var(--text); font-size: 1.05rem; margin-bottom: 10px; }
+    footer p { margin-bottom: 10px; }
+    .vat-highlight { color: var(--text); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Tomesch Digital</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#portfolio" data-de="Portfolio" data-en="Portfolio">Portfolio</a>
+        <a href="#process" data-de="Kaufabwicklung" data-en="Acquisition Process">Kaufabwicklung</a>
+        <a href="#inquiry" data-de="Anfrage" data-en="Inquiry">Anfrage</a>
+        <a href="#imprint" data-de="Impressum" data-en="Imprint">Impressum</a>
+      </nav>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-de" onclick="setLang('de')">🇩🇪 DE</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <span class="eyebrow"
+        data-de="B2B Domain-Portfolio · Künstliche Intelligenz &amp; Robotik"
+        data-en="B2B Domain Portfolio · Artificial Intelligence &amp; Robotics">
+        B2B Domain-Portfolio · Künstliche Intelligenz &amp; Robotik
+      </span>
+      <h1
+        data-de="Kuratierte Premium-Domains für Industrie, KI &amp; Zukunftstechnologien"
+        data-en="Curated Premium Domains for Industry, AI &amp; Future Technologies">
+        Kuratierte Premium-Domains für Industrie, KI &amp; Zukunftstechnologien
+      </h1>
+      <p
+        data-de="Über 870 handverlesene .ai-, .com-, .de- und .eu-Domains für Softwarehäuser, Robotik-Hersteller, Energieversorger, Medizin-Tech und RegTech-Unternehmen. Direkter Sofortkauf oder Gebot über Spaceship SellerHub."
+        data-en="Over 870 hand-picked .ai, .com, .de and .eu domains for software companies, robotics manufacturers, energy providers, medtech and RegTech enterprises. Direct purchase or offer via Spaceship SellerHub.">
+
+        Über 870 handverlesene .ai-, .com-, .de- und .eu-Domains für Softwarehäuser, Robotik-Hersteller, Energieversorger, Medizin-Tech und RegTech-Unternehmen. Direkter Sofortkauf oder Gebot über Spaceship SellerHub.
+      </p>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value">871</div>
+          <div class="stat-label" data-de="Kuratierte B2B-Domains" data-en="Curated B2B Domains">Kuratierte B2B-Domains</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">8</div>
+          <div class="stat-label" data-de="Industrie- &amp; Tech-Sektoren" data-en="Industry &amp; Tech Sectors">Industrie- &amp; Tech-Sektoren</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">100 %</div>
+          <div class="stat-label" data-de="Sichere Treuhand-Übergabe" data-en="Secure Escrow Transfer">Sichere Treuhand-Übergabe</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="portfolio">
+      <div class="container">
+        <h2 data-de="Domain-Portfolio" data-en="Domain Portfolio">Domain-Portfolio</h2>
+        <p class="section-sub"
+          data-de="Filtern Sie nach Endung oder Branchen-Sektor – klicken Sie auf „Bei Spaceship kaufen“, um direkt zur geschützten Verkaufsseite zu gelangen."
+          data-en="Filter by extension or industry sector – click “Buy on Spaceship” to go directly to the protected sales page.">
+          Filtern Sie nach Endung oder Branchen-Sektor – klicken Sie auf „Bei Spaceship kaufen“, um direkt zur geschützten Verkaufsseite zu gelangen.
+        </p>
+
+        <div class="filter-group" id="tld-filters">
+          <button class="filter-btn active" data-tld="all" data-de="Alle Endungen (.ai / .com / .de / .eu)" data-en="All Extensions (.ai / .com / .de / .eu)">Alle Endungen (.ai / .com / .de / .eu)</button>
+          <button class="filter-btn" data-tld=".ai" data-de="Nur .ai" data-en="Only .ai">Nur .ai</button>
+          <button class="filter-btn" data-tld=".com" data-de="Nur .com" data-en="Only .com">Nur .com</button>
+          <button class="filter-btn" data-tld=".de" data-de="Nur .de" data-en="Only .de">Nur .de</button>
+          <button class="filter-btn" data-tld=".eu" data-de="Nur .eu" data-en="Only .eu">Nur .eu</button>
+        </div>
+
+        <div class="filter-group" id="sector-filters">
+          <button class="filter-btn active" data-sector="all" data-de="Alle Sektoren" data-en="All Sectors">Alle Sektoren</button>
+          <button class="filter-btn" data-sector="top" data-de="Top-Highlights (Auf Anfrage)" data-en="Top Highlights (Make Offer)">Top-Highlights (Auf Anfrage)</button>
+          <button class="filter-btn" data-sector="rob" data-de="Industrie &amp; Robotik" data-en="Industry &amp; Robotics">Industrie &amp; Robotik</button>
+          <button class="filter-btn" data-sector="reg" data-de="RegTech &amp; Compliance" data-en="RegTech &amp; Compliance">RegTech &amp; Compliance</button>
+          <button class="filter-btn" data-sector="eng" data-de="Energie &amp; Umwelt" data-en="Energy &amp; Environment">Energie &amp; Umwelt</button>
+          <button class="filter-btn" data-sector="aer" data-de="Raumfahrt, Drohnen &amp; Defense" data-en="Aerospace, Drones &amp; Defense">Raumfahrt, Drohnen &amp; Defense</button>
+          <button class="filter-btn" data-sector="log" data-de="Bau &amp; Logistik" data-en="Construction &amp; Logistics">Bau &amp; Logistik</button>
+          <button class="filter-btn" data-sector="med" data-de="Medizin &amp; Gesundheit" data-en="Medicine &amp; Healthcare">Medizin &amp; Gesundheit</button>
+          <button class="filter-btn" data-sector="fin" data-de="Recht, Steuern &amp; Finanzen" data-en="Law, Tax &amp; Finance">Recht, Steuern &amp; Finanzen</button>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" id="domain-search" class="search-box" placeholder="Domain suchen (z. B. robotik, wafer, dora)..." />
+          <div class="result-count" id="result-count"></div>
+        </div>
+
+        <div class="domain-grid" id="domain-grid"></div>
+        <div class="load-more-wrap">
+          <button class="filter-btn" id="load-more-btn" onclick="showMore()"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <h2 data-de="So läuft der sichere Domain-Erwerb ab" data-en="How the Secure Domain Acquisition Works">So läuft der sichere Domain-Erwerb ab</h2>
+        <div class="steps">
+          <div class="step-card">
+            <h3 data-de="1. Direktauswahl oder Anfrage" data-en="1. Direct Selection or Inquiry">1. Direktauswahl oder Anfrage</h3>
+            <p data-de="Öffnen Sie Ihre Wunsch-Domain direkt über den Button bei Spaceship oder senden Sie eine Paket-Anfrage an info@tomesch-digital.de."
+               data-en="Open your desired domain directly via the Spaceship button or send a bundle inquiry to info@tomesch-digital.de.">
+               Öffnen Sie Ihre Wunsch-Domain direkt über den Button bei Spaceship oder senden Sie eine Paket-Anfrage an info@tomesch-digital.de.
+            </p>
+          </div>
+          <div class="step-card">
+            <h3 data-de="2. Sichere Treuhand-Abwicklung" data-en="2. Secure Escrow Settlement">2. Sichere Treuhand-Abwicklung</h3>
+            <p data-de="Die Zahlung und Übergabe erfolgt treuhänderisch über Spaceship SellerHub (inkl. Mietkauf / Lease-to-Own), Sedo oder Escrow.com."
+               data-en="Payment and transfer are handled in escrow via Spaceship SellerHub (including Lease-to-Own), Sedo, or Escrow.com.">
+               Die Zahlung und Übergabe erfolgt treuhänderisch über Spaceship SellerHub (inkl. Mietkauf / Lease-to-Own), Sedo oder Escrow.com.
+            </p>
+          </div>
+          <div class="step-card">
+            <h3 data-de="3. Sofortiger Transfer &amp; Rechnung" data-en="3. Immediate Transfer &amp; Invoice">3. Sofortiger Transfer &amp; Rechnung</h3>
+            <p data-de="Nach Zahlungseingang erhalten Sie umgehend den Auth-Code bzw. direkten Account-Push sowie eine ordnungsgemäße Rechnung."
+               data-en="Upon receipt of payment, you immediately receive the auth code or direct account push along with a proper commercial invoice.">
+               Nach Zahlungseingang erhalten Sie umgehend den Auth-Code bzw. direkten Account-Push sowie eine ordnungsgemäße Rechnung.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inquiry">
+      <div class="container">
+        <h2 data-de="Direkte Domain-Anfrage senden" data-en="Send Direct Domain Inquiry">Direkte Domain-Anfrage senden</h2>
+        <p class="section-sub"
+          data-de="Für Paketpreise, individuelle Angebote oder Rückfragen direkt Kontakt aufnehmen."
+          data-en="Contact us directly for package pricing, custom offers, or questions.">
+          Für Paketpreise, individuelle Angebote oder Rückfragen direkt Kontakt aufnehmen.
+        </p>
+        <div class="form-card">
+          <label for="f-domains" data-de="Gewünschte Domain(s)" data-en="Desired Domain(s)">Gewünschte Domain(s)</label>
+          <input type="text" id="f-domains" placeholder="z. B. waferbotics.ai, steuerrechtki.de" />
+          <label for="f-message" data-de="Ihre Nachricht / Preisvorstellung" data-en="Your Message / Offer">Ihre Nachricht / Preisvorstellung</label>
+          <textarea id="f-message" placeholder="Ihre Anfrage oder Preisvorstellung..."></textarea>
+          <button class="submit-btn" onclick="sendMail()"
+            data-de="Anfrage per E-Mail öffnen (info@tomesch-digital.de)"
+            data-en="Open Inquiry via Email (info@tomesch-digital.de)">
+            Anfrage per E-Mail öffnen (info@tomesch-digital.de)
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="imprint">
+    <div class="container legal-grid">
+      <div>
+        <h3 data-de="Impressum (Angaben gemäß § 5 DDG)" data-en="Imprint (Information pursuant to § 5 DDG)">Impressum (Angaben gemäß § 5 DDG)</h3>
+        <p><strong>Tomesch Digital</strong><br />
+          <span data-de="Inhaber: Günter Tomesch" data-en="Owner: Günter Tomesch">Inhaber: Günter Tomesch</span><br />
+          Alte Bahnhofstraße 57<br />
+          <span data-de="64380 Roßdorf, Deutschland" data-en="64380 Rossdorf, Germany">64380 Roßdorf, Deutschland</span>
+        </p>
+        <p>
+          E-Mail: <a href="mailto:info@tomesch-digital.de">info@tomesch-digital.de</a><br />
+          <span data-de="Kontaktformular: Direkt auf dieser Website verfügbar" data-en="Contact Form: Available directly on this website">Kontaktformular: Direkt auf dieser Website verfügbar</span>
+        </p>
+        <p class="vat-highlight"
+          data-de="Umsatzsteuer-ID gemäß § 27 a Umsatzsteuergesetz: DE479494736"
+          data-en="VAT ID pursuant to Section 27a German Value Added Tax Act: DE479494736">
+          Umsatzsteuer-ID gemäß § 27 a Umsatzsteuergesetz: DE479494736
+        </p>
+      </div>
+      <div>
+        <h3 data-de="Markenrechtlicher Hinweis &amp; Datenschutz" data-en="Trademark Notice &amp; Privacy">Markenrechtlicher Hinweis &amp; Datenschutz</h3>
+        <p data-de="Alle angebotenen Domains sind beschreibende Gattungs- und Branchenbegriffe. Sollte ein Dritter dennoch ältere Marken- oder Namensrechte geltend machen, bitten wir vorab um kurze Kontaktaufnahme an info@tomesch-digital.de zur umgehenden Prüfung."
+           data-en="All offered domains are descriptive generic and industry terms. Should a third party nevertheless assert prior trademark or naming rights, we kindly ask you to contact info@tomesch-digital.de in advance for immediate review.">
+           Alle angebotenen Domains sind beschreibende Gattungs- und Branchenbegriffe. Sollte ein Dritter dennoch ältere Marken- oder Namensrechte geltend machen, bitten wir vorab um kurze Kontaktaufnahme an info@tomesch-digital.de zur umgehenden Prüfung.
+        </p>
+
+        <p data-de="Datenschutz: Diese Website verwendet keine Tracking-Cookies und keine externen Analyse-Dienste."
+           data-en="Privacy: This website does not use tracking cookies or external analytics services.">
+           Datenschutz: Diese Website verwendet keine Tracking-Cookies und keine externen Analyse-Dienste.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SECTOR_NAMES = {
+      rob: { de: "Industrie & Robotik", en: "Industry & Robotics" },
+      reg: { de: "RegTech & Compliance", en: "RegTech & Compliance" },
+      eng: { de: "Energie & Umwelt", en: "Energy & Environment" },
+      aer: { de: "Raumfahrt, Drohnen & Defense", en: "Aerospace, Drones & Defense" },
+      log: { de: "Bau & Logistik", en: "Construction & Logistics" },
+      med: { de: "Medizin & Gesundheit", en: "Medicine & Healthcare" },
+      fin: { de: "Recht, Steuern & Finanzen", en: "Law, Tax & Finance" }
+    };
+
+    const RAW_DOMAINS = `
+
+abbruchrobotik.de|log|1650
+abnahmepro.de|log|1650
+abrechnungki.de|fin|1650
+abrechnungpilot.de|fin|2650
+absatzki.de|fin|1650
+abschlusski.de|fin|1650
+abwasserki.de|eng|1650
+ackerki.de|eng|1650
+agrarbotik.de|eng|1650
+agrarbotik.eu|eng|2400
+agvopsai.com|log|2650
+aiactpilot.de|reg|2650
+aisolarbotics.ai|eng|0
+akku-werk.de|eng|1650
+altbauki.de|log|1650
+altkleiderki.de|eng|1650
+altlastenki.de|eng|1650
+amlagent.de|reg|2650
+amragent.de|log|2650
+analytikki.de|fin|1650
+angebotbot.de|fin|1650
+angeboteki.de|fin|1650
+angebotpro.de|fin|1650
+angebotserstellungki.de|fin|1650
+anlagenki.de|rob|1650
+annahmeki.de|log|1650
+anodebotics.com|eng|3200
+apopsai.com|fin|5400
+apothekenbot.de|med|1650
+arbeitsrechtki.de|fin|6500
+arbeitsschutzki.de|reg|1650
+arbeitssicherheitki.de|reg|1650
+arbeitsvertragki.de|fin|5400
+aropsai.com|fin|2650
+arztbriefki.de|med|1650
+arztpraxiski.de|med|4950
+asbestki.de|log|1650
+asmopsai.com|reg|2650
+asphaltki.de|log|1650
+assaybotics.com|med|3200
+assemblyrobot.eu|rob|2400
+assemblyrobotics.de|rob|3200
+atemki.de|med|1650
+ausschreibungpilot.de|log|2650
+ausschreibungski.de|log|1650
+autohausbot.de|log|1650
+autonome-flotte.de|log|1650
+avionicsbotics.com|aer|3200
+baeckereiki.de|rob|1650
+bafaagent.de|eng|2650
+batterierobotik.de|eng|1650
+batteriespeicherki.de|eng|5400
+batterybotics.com|eng|3200
+batterysafetyai.com|eng|2400
+bauantragki.de|log|5400
+bauantragpilot.de|log|2650
+baukostenki.de|log|5400
+baukostenpilot.de|log|2650
+bauleiterki.de|log|1650
+bauleitungski.de|log|5400
+baulohnki.de|log|1650
+bauplanki.de|log|1650
+bauplanpilot.de|log|2650
+baupreis-ki.de|log|1650
+baupreiski.de|log|1650
+baurechtki.de|log|5400
+bauschuttki.de|log|1650
+bauteilscan.de|rob|1650
+bauzeitenki.de|log|1650
+bdeagent.de|rob|2650
+bdeki.de|rob|1650
+befundagent.de|med|2650
+befundki.de|med|1650
+befundpilot.de|med|2650
+belegki.de|fin|1650
+bergbauki.de|eng|1650
+bergrettungski.de|aer|1650
+beschaffungski.de|log|1650
+beschwerdeki.de|reg|1650
+bessagent.de|eng|2650
+bessbidai.com|eng|0
+bessbotics.com|eng|3200
+bessfleetai.com|eng|0
+bessmesh.com|eng|2400
+bessopsai.com|eng|0
+besspilot.de|eng|2650
+betonki.de|log|1650
+betonrobotik.de|log|1650
+betriebspruefungki.de|fin|5400
+bilanzagent.de|fin|2650
+bimopsai.com|log|2650
+biobankki.de|med|0
+biogasagent.de|eng|2650
+biogaski.de|eng|1650
+biomarkerki.de|med|1650
+biopharmabotics.com|med|3200
+biopsybotics.com|med|3200
+blaulichtki.de|aer|1650
+blutbildki.de|med|1650
+blutki.de|med|1650
+bodenki.de|eng|1650
+bordersecurityai.com|aer|0
+bottlingai.com|rob|2400
+braidbotics.com|rob|3200
+brandschutzki.de|log|1650
+brauereiki.de|rob|1650
+brazebotics.com|rob|3200
+brueckenrobotik.de|log|1650
+buchscannerki.de|fin|1650
+buchungbot.de|fin|1650
+busbarbotics.com|eng|3200
+cablerepairai.com|eng|2400
+caregiverbotics.com|med|3200
+cateringki.de|rob|1650
+cathodebotics.com|eng|3200
+cbamagent.de|reg|2650
+cbamki.de|reg|3850
+cbamopsai.com|reg|3200
+cbampilot.de|reg|2650
+cbomopsai.com|reg|3200
+celltwinai.com|eng|5400
+chirurgieki.de|med|5400
+cleanroombotics.ai|rob|0
+cleanroombotics.com|rob|3200
+cleanroombotics.de|rob|3200
+cleanroombotics.eu|rob|3200
+clinchbotics.com|rob|3200
+clmopsai.com|fin|2650
+cloudthreatai.com|reg|6050
+cncopsai.com|rob|2650
+cobotdrill.com|rob|2400
+cobotfeed.com|rob|2400
+cobotfill.com|rob|2400
+cobotglue.com|rob|2400
+cobotgrip.com|rob|2400
+cobotki.de|rob|1650
+cobotload.com|rob|2400
+cobotmark.com|rob|2400
+cobot-miete.de|rob|1650
+cobotopsai.com|rob|2650
+cobotpack.com|rob|2400
+cobotpaint.com|rob|2400
+cobotpick.com|rob|2400
+cobotpress.com|rob|2400
+cobotsand.com|rob|2400
+cobotscan.com|rob|2400
+cobotseal.com|rob|2400
+cobotsort.com|rob|2400
+cobottest.com|rob|2400
+cobotwrap.com|rob|2400
+concretebotics.com|log|3200
+contractdeskai.com|fin|2400
+coolantbotics.com|rob|3200
+counteruavai.com|aer|0
+cpqopsai.com|fin|5400
+craagent.de|reg|6500
+craai.eu|reg|7350
+craopsai.com|reg|4300
+crimpbotics.com|rob|3200
+cropbotics.ai|eng|0
+cropbotics.eu|eng|3200
+cropbotics.net|eng|3200
+cryptoagilityai.com|reg|0
+csopsai.com|fin|2650
+cspmopsai.com|reg|6050
+csrdcheck.de|reg|1650
+csrdpilot.de|reg|2650
+customsopsai.com|log|5400
+dachrobotik.de|log|1650
+daemmstoffki.de|log|1650
+daemmungki.de|log|1650
+darlehenski.de|fin|1650
+debrisbotics.com|aer|0
+debrisops.com|aer|0
+debristug.com|aer|0
+deburrbotics.com|rob|3200
+defensebot.eu|aer|0
+dellenki.de|rob|1650
+deminingai.com|aer|0
+demoldbot.com|rob|2400
+demontagerobotik.de|rob|1650
+dentalscanki.de|med|1650
+dentistrybotics.com|med|3200
+deorbitbotics.com|aer|0
+deorbitrobotics.com|aer|0
+deorbitsync.com|aer|0
+deponieki.de|eng|1650
+depotbotics.com|log|3200
+dermatologieki.de|med|5400
+desalinationbotics.com|eng|3200
+diagnostikki.de|med|1650
+dienstplanki.de|med|1650
+dlpopsai.com|reg|6050
+dmsagent.de|fin|2650
+dmspilot.de|fin|2650
+dockopsai.com|log|2650
+domesticrobots.org|rob|0
+domesticrobots.tech|rob|0
+doraagent.de|reg|4300
+doraki.de|reg|3850
+dosingbotics.com|rob|3200
+dppai.eu|reg|7600
+dppki.de|reg|6800
+dpppilot.de|reg|2650
+drgki.de|med|1650
+drohnenbot.de|aer|1650
+drohnenfracht.de|aer|1650
+drohnensensorik.de|aer|1650
+drohnenwerkzeug.de|aer|1650
+drohnen-werkzeuge.de|aer|1650
+drohnenwerkzeuge.de|aer|1650
+dronedetectionai.com|aer|0
+dronetwinai.com|aer|5400
+druckrobotik.de|rob|1650
+dsgvopilot.de|reg|2650
+ebilanzki.de|fin|5400
+ecgscreenai.com|med|2400
+edge-rechenzentrum.de|rob|1650
+ediopsai.com|log|5400
+eegki.de|eng|1650
+eegpilot.de|eng|2650
+ehdsai.eu|med|7050
+ehdski.de|med|4300
+ehropsai.com|med|2650
+eidaski.de|reg|3500
+einarbeitungki.de|fin|1650
+einfuhrki.de|log|1650
+einkaufagent.de|log|5400
+einkaufbot.de|log|1650
+ekgki.de|med|1650
+elektrorobotik.de|rob|1650
+elektroschrottki.de|eng|1650
+endoskopieki.de|med|5400
+entgratrobotik.de|rob|1650
+epapilot.de|med|2650
+epsbotics.com|rob|3200
+erbrechtki.de|fin|5400
+erdrobi.com|log|2400
+erdrobi.de|log|1650
+erdrobi.eu|log|2400
+erechnungki.de|fin|5400
+erechnungpilot.de|fin|2650
+erpopsai.com|fin|6050
+esgagent.de|reg|2650
+espragent.de|reg|2650
+esprki.de|reg|3400
+esprpilot.de|reg|2650
+estgki.de|fin|1650
+etchbotics.com|rob|3200
+eucarebotics.eu|med|3200
+eudiki.de|reg|3850
+eudragent.de|reg|2650
+ewastebotics.com|eng|3200
+extrusionki.de|rob|1650
+fabriktwin.de|rob|0
+factoringki.de|fin|1650
+fahrschuleki.de|log|1650
+fakturaki.de|fin|1650
+feedbackki.de|fin|1650
+feldbot.de|eng|1650
+feldki.de|eng|1650
+fensterrobotik.de|log|1650
+ferienwohnungki.de|fin|1650
+fernwaermeki.de|eng|1650
+fernwaermepilot.de|eng|2650
+fertigungki.de|rob|1650
+fertilizerai.eu|eng|2400
+fheopsai.com|reg|0
+fidaai.eu|fin|7050
+fidaki.de|fin|4300
+finanzberatungki.de|fin|5400
+firewallki.de|reg|1650
+fleettwinai.com|log|5400
+flottenagent.de|log|2650
+flottenki.de|log|1650
+flottenos.de|log|1650
+fmeaki.de|rob|1650
+foerdermittelki.de|fin|1650
+foerderrobotik.de|log|1650
+forkliftbotics.com|log|3200
+formenbauki.de|rob|1650
+forstki.de|eng|1650
+fpaopsai.com|fin|2650
+frachtbot.de|log|1650
+freightdeskai.com|log|2400
+freileitungki.de|eng|1650
+fristenagent.de|fin|2650
+frisurenki.de|fin|1650
+fuhrparkki.de|log|1650
+futterdrohne.de|eng|1650
+futterdrohnen.de|eng|1650
+futterroboter.de|eng|1650
+galvanikki.de|rob|1650
+gantrybotics.com|rob|3200
+gaststaetteki.de|fin|1650
+gebaeudeenergieki.de|eng|1650
+gedankenki.de|med|1650
+gefahrstoffki.de|reg|1650
+gegpilot.de|eng|3200
+geneopsai.com|med|0
+genetikki.de|med|0
+genomki.de|med|0
+gewerbe-akku.de|eng|1650
+gipskartonki.de|log|1650
+glasrobotik.de|rob|1650
+glassbotics.com|rob|3200
+gobdagent.de|reg|3500
+gobdki.de|reg|3200
+gobdpilot.de|reg|3200
+gpu-leasing.de|rob|1650
+gpuopsai.com|rob|6050
+greenhousebot.ai|eng|0
+greenhousebot.eu|eng|2400
+greenhousebotics.com|eng|3200
+greifki.de|rob|1650
+grenzschutzdrohnen.de|aer|0
+grenzschutzki.de|aer|0
+gridloadai.com|eng|0
+grid-speicher.de|eng|0
+grindingbot.com|rob|2400
+grosshandelki.de|log|1650
+grossspeicherki.de|eng|0
+grundbuchki.de|fin|1650
+grundrisski.de|log|1650
+gusski.de|rob|1650
+gutschriftki.de|fin|1650
+gwgki.de|reg|1650
+gynaekologieki.de|med|5400
+gypsumbotics.com|log|3200
+h2agent.de|eng|0
+haccpki.de|reg|1650
+hangarbotics.com|aer|3200
+harborbot.eu|log|2400
+hausarztki.de|med|4950
+hausgeldki.de|fin|1650
+hautarztki.de|med|4950
+hautki.de|med|1650
+hautscanki.de|med|1650
+hazmatbotics.com|reg|3200
+heizkostenki.de|eng|1650
+heizlastki.de|eng|1650
+heizungpilot.de|eng|2650
+herdenki.de|eng|1650
+histologieki.de|med|1650
+hkpki.de|med|1650
+hnoarztki.de|med|4950
+hoaiagent.de|log|2650
+hochbauki.de|log|5400
+hochzeitski.de|fin|1650
+holzrobotik.de|rob|1650
+homerobotics.house|rob|3200
+homerobotics.space|rob|3200
+honorarki.de|fin|1650
+houserobotics.ai|rob|0
+houserobotics.eu|rob|4950
+houserobotics.org|rob|4950
+hrisopsai.com|fin|2650
+hullbotics.ai|aer|0
+hullcleanbot.com|aer|2400
+humanoidtooling.com|rob|0
+hundeschuleki.de|fin|1650
+hvdcops.com|eng|0
+iamopsai.com|reg|6050
+imagingopsai.com|med|5400
+implantatki.de|med|5400
+inkassoki.de|fin|4950
+insolvenzki.de|fin|4950
+inspacefab.com|aer|0
+inspektionski.de|rob|1650
+insulationbotics.com|log|3200
+intensivki.de|med|1650
+interceptoruav.com|aer|0
+internistki.de|med|4950
+inventurki.de|log|1650
+itserviceki.de|rob|1650
+itsmopsai.com|rob|6050
+jahresabschlusski.de|fin|5400
+kabelbaumki.de|rob|1650
+kabelki.de|eng|4300
+kalkulationki.de|fin|1650
+kaltakquiseki.de|fin|1650
+kardiologieki.de|med|5400
+kartellki.de|fin|1650
+kassenagent.de|fin|2650
+kassenbuchki.de|fin|1650
+kassensturzki.de|fin|1650
+kfwagent.de|fin|2650
+kfzgutachterki.de|log|1650
+kfzrobotik.de|rob|1650
+kfzrobotik.eu|rob|2400
+ki-tarif.de|eng|1650
+kinderarztki.de|med|4950
+kindermedizinki.de|med|1650
+klaerwerkki.de|eng|1650
+klageki.de|fin|4950
+klausurki.de|fin|1650
+klinikbot.de|med|5400
+klinikbot.eu|med|6050
+klinikplanki.de|med|5400
+kmsopsai.com|reg|2650
+kodierungki.de|med|1650
+koloskopieki.de|med|1650
+korrosionki.de|rob|1650
+krebsdiagnostikki.de|med|1650
+kreislaufki.de|med|1650
+kritisagent.de|reg|4600
+kritiski.de|reg|4300
+kuehlungki.de|eng|1650
+kundenanfragenki.de|fin|1650
+kunststoffki.de|rob|1650
+kuschelki.de|fin|1650
+kwkpilot.de|eng|2650
+kybopsai.com|reg|6050
+kycagent.de|reg|5400
+kycopsai.com|reg|6050
+labbotics.eu|med|3200
+laboragent.de|med|2650
+laborautomatik.de|med|2650
+laborpilot.de|med|2650
+laborrobotik.de|med|1650
+
+laborwertki.de|med|1650
+lackierrobotik.de|rob|5400
+lade-roboter.de|eng|1650
+ladeparkagent.de|eng|2650
+ladeparkki.de|eng|1650
+ladeparkpilot.de|eng|2650
+lager-robotik.de|log|1650
+lagerhaltungki.de|log|1650
+landschaftsbauki.de|log|1650
+laserdefenseai.com|aer|0
+laserrobotik.de|rob|5400
+lastgangagent.de|eng|2650
+lastgangki.de|eng|1650
+lebensmittelrobotik.de|rob|1650
+leckageki.de|eng|1650
+leitstandki.de|rob|1650
+lidaropsai.com|aer|2650
+lieferdrohnenki.de|log|1650
+lieferkettenki.de|log|1650
+lieferscheinki.de|log|1650
+lithoagent.com|rob|2650
+lksgpilot.de|reg|3200
+lmsopsai.com|fin|2650
+logisticbot.ai|log|0
+logisticbot.de|log|5400
+logisticbot.eu|log|5400
+logistiktwin.de|log|0
+
+lohnabrechnungki.de|fin|5400
+lohnbueroki.de|fin|1650
+lohnsteuerki.de|fin|5400
+lohnzettelki.de|fin|1650
+luftfahrtrobotik.de|aer|1650
+luftfrachtki.de|log|1650
+luftraumki.de|aer|1650
+mahnagent.de|fin|2650
+mahnungki.de|fin|1650
+mahnwesenki.de|fin|1650
+mandantki.de|fin|1650
+mangel-ki.de|log|1650
+mangelki.de|log|1650
+margeki.de|fin|1650
+markenrechtki.de|fin|1650
+mauerbot.de|log|1650
+mdeagent.de|rob|2650
+mdeki.de|rob|1650
+mdmopsai.com|rob|2650
+mdragent.de|med|5400
+mdropsai.com|med|6050
+medizintechnikki.de|med|1650
+mesagent.de|rob|2650
+mesopsai.com|rob|6050
+messki.de|rob|1650
+messrobotik.de|rob|1650
+metallbauki.de|rob|1650
+metalsortai.com|eng|2400
+methanki.de|eng|1650
+mfaki.de|reg|1650
+microgravityfab.com|aer|0
+mietrechtki.de|fin|5400
+mietrechtpilot.de|fin|5400
+mietvertragki.de|fin|1650
+mietverwaltungki.de|fin|1650
+molkereiki.de|rob|1650
+montageagent.de|rob|2650
+montagerobotik.de|rob|1650
+mooringrobotics.com|aer|3200
+mooringsync.com|aer|2400
+mpcopsai.com|rob|2650
+mroopsai.com|aer|5400
+muskelki.de|med|1650
+nacellebotics.com|eng|3200
+nachtrag-ki.de|log|1650
+nachtragki.de|log|1650
+narkoseki.de|med|1650
+ndtbotics.com|rob|3200
+netzanschlusscheck.de|eng|5400
+netzanschlusski.de|eng|5400
+netzbetriebki.de|eng|1650
+netzengpasski.de|eng|0
+netzstauki.de|eng|0
+netztwin.de|eng|0
+neubauki.de|log|1650
+neurologieki.de|med|5400
+nhiopsai.com|reg|2650
+nis2agent.de|reg|6950
+normki.de|reg|1650
+notaragent.de|fin|5400
+notariatki.de|fin|5400
+objektschutzki.de|aer|1650
+omsagent.de|log|2650
+omspilot.de|log|2650
+onkologieki.de|med|5400
+onlineshopki.de|fin|1650
+oprobotik.de|med|1650
+optikki.de|rob|1650
+orbitalservicer.com|aer|0
+orbitdocking.com|aer|0
+ordnanceai.com|aer|0
+orthopaedieki.de|med|5400
+osteoporoseki.de|med|1650
+outageopsai.com|eng|5400
+outfitki.de|fin|1650
+pacebotics.com|med|3200
+pachtki.de|fin|1650
+packrobotics.ai|log|0
+packrobotics.eu|log|4950
+packzettelki.de|log|1650
+palettierrobotik.de|log|1650
+palletbotics.com|log|3200
+palletop.com|log|2400
+pamopsai.com|reg|6050
+patchagent.de|reg|2650
+patentki.de|fin|4950
+pathologieki.de|med|1650
+pathologyopsai.com|med|5400
+payrollcoreai.com|fin|2400
+payrollopsai.com|fin|6050
+pcbbotics.com|rob|3200
+peeningbotics.com|rob|3200
+pegelki.de|eng|1650
+pentestpilot.de|reg|2650
+perimeteropsai.com|aer|5400
+personalberatungki.de|fin|1650
+personalplanki.de|fin|1650
+petcarebotics.com|med|3200
+pflegebot.eu|med|2400
+pflegebotics.de|med|3200
+pflegebotik.de|med|1650
+pflegedienstki.de|med|1650
+pflegeheimki.de|med|1650
+pfotenki.de|med|1650
+pipeinspectai.com|eng|2400
+pipelinebotics.com|eng|3200
+piperobotics.de|eng|3200
+pipetbotics.com|med|3200
+pkiopsai.com|reg|0
+platinenki.de|rob|1650
+plmagent.de|rob|5400
+plmopsai.com|rob|5400
+plmpilot.de|rob|2650
+policeki.de|fin|1650
+policenki.de|fin|1650
+polierrobotik.de|rob|1650
+polizeiki.de|aer|1650
+polymerbotics.com|rob|3200
+poolki.de|fin|1650
+portbotics.ai|log|0
+portbotics.com|log|6050
+portbotics.de|log|6050
+portbotics.eu|log|6050
+ppski.de|rob|1650
+ppwragent.de|reg|3850
+ppwrki.de|reg|3650
+pqcagent.de|reg|0
+pqcki.de|reg|0
+pqcopsai.com|reg|0
+praenatalki.de|med|1650
+praxisablaufki.de|med|1650
+produktionpilot.de|rob|2650
+prothesenki.de|med|1650
+provisionki.de|fin|1650
+pruefplanki.de|rob|1650
+pruefrobotik.de|rob|1650
+psychiatrieki.de|med|1650
+pumpenki.de|rob|1650
+pvbotics.com|eng|3200
+pvrobotik.de|eng|1650
+pvspeicherki.de|eng|1650
+qmsopsai.com|reg|2650
+quantsensor.de|rob|0
+quarrybotics.com|eng|3200
+quartierpilot.de|log|2650
+quotaopsai.com|fin|5400
+rackcoolai.com|rob|2400
+radiologyopsai.com|med|6050
+radiomicski.de|med|1650
+raffinerieki.de|eng|1650
+railopsai.com|log|2650
+rasenki.de|eng|1650
+raumklimaki.de|eng|1650
+rawmaterialai.com|eng|2400
+rebateopsai.com|fin|5400
+rechnungspruefungki.de|fin|1650
+recruitingopsai.com|fin|5400
+recyclingki.de|eng|1650
+reedereiki.de|log|1650
+reentrybotics.com|aer|0
+refinerybotics.com|eng|3200
+regolithbot.ai|aer|0
+regolithbot.com|aer|5400
+regolithbot.de|aer|5400
+regolithbot.eu|aer|5400
+reinigungski.de|rob|1650
+reinraumbotik.de|rob|1650
+reinraumki.de|rob|1650
+reinraumrobotik.de|rob|5400
+reisebueroki.de|fin|1650
+reisekostenki.de|fin|1650
+reklamationski.de|fin|1650
+renditeki.de|fin|1650
+renewalopsai.com|fin|5400
+reticlebotics.com|rob|3200
+retourki.de|log|1650
+rezepturki.de|rob|1650
+rfpagentai.com|fin|5400
+risski.de|log|1650
+rivetbotics.com|rob|3200
+rmmopsai.com|rob|5400
+roboter-fabrik.de|rob|1650
+robotermodule.de|rob|1650
+roboterwerkzeuge.de|rob|1650
+robotgripperai.com|rob|2400
+robotik-miete.de|rob|1650
+robotinspectai.com|rob|2400
+robotvisionai.com|rob|2400
+robotweldingai.com|rob|2400
+rohbauki.de|log|1650
+rohstoffki.de|eng|1650
+roofingbotics.com|log|3200
+rotorblattki.de|eng|1650
+rotorblattrobotik.de|eng|1650
+royaltyopsai.com|fin|5400
+rpaopsai.com|rob|2650
+rueckenki.de|med|1650
+ruheki.de|med|1650
+saatki.de|eng|1650
+saegewerkki.de|rob|1650
+sanierki.de|log|1650
+sanierungki.de|log|1650
+sanierungpilot.de|log|2650
+satbotics.ai|aer|0
+satbotics.com|aer|7150
+satbotics.eu|aer|7150
+satrepairai.com|aer|5400
+satrepairai.eu|aer|5400
+satserviceai.com|aer|2400
+sbomopsai.com|reg|2650
+schadenmeldungki.de|fin|1650
+schallki.de|log|1650
+schaltbauki.de|eng|1650
+schaltplanki.de|eng|1650
+schichtagent.de|rob|2650
+schichtki.de|rob|1650
+schichtplanki.de|rob|1650
+
+schienenki.de|log|1650
+schienenrobotik.de|log|1650
+schifffahrtki.de|log|1650
+schlafki.de|med|1650
+schweisski.de|rob|1650
+schweissrobotik.de|rob|5400
+seabeddefenseai.com|aer|0
+seabeddrone.com|aer|0
+seabedsensor.com|aer|0
+seekabelki.de|eng|1650
+sensorki.de|rob|4300
+serverbotics.com|rob|3200
+shipyardbotics.com|log|3200
+siemopsai.com|reg|6050
+signaturki.de|reg|1650
+skontoki.de|fin|1650
+smartchargingai.com|eng|2400
+smartgridki.de|eng|1650
+soaropsai.com|reg|6050
+socagent.de|reg|2650
+solarautomatik.de|eng|1650
+solarparkki.de|eng|1650
+solarrecyclingki.de|eng|1650
+solarrobi.com|eng|2400
+solarrobi.de|eng|1650
+solarrobi.eu|eng|2400
+solarrobotik.de|eng|1650
+solderbotics.com|rob|3200
+sortierbot.com|eng|2400
+sortierbot.de|eng|1650
+sortierbot.eu|eng|2400
+sortierki.de|eng|1650
+sortierrobotik.de|eng|1650
+sortingbotics.com|eng|3200
+sourcingopsai.com|log|5400
+spacebotics.ai|aer|0
+spacebotics.de|aer|7150
+spacebotics.eu|aer|7150
+speditionenki.de|log|1650
+speditionki.de|log|1650
+speditionpilot.de|log|2650
+speicheragent.de|eng|2650
+speicherparkki.de|eng|1650
+spesenagent.de|fin|2650
+spindlebotics.com|rob|3200
+sprachschuleki.de|fin|1650
+spritzgusski.de|rob|1650
+spsagent.de|rob|2650
+srmopsai.com|log|5400
+stahlagent.de|rob|2650
+stahlrobotik.de|rob|1650
+staplerki.de|log|1650
+statikagent.de|log|5400
+statikki.de|log|5400
+statorbotics.com|rob|3200
+steelmillbotics.com|rob|3200
+stentbotics.com|med|3200
+steuerrechtki.de|fin|6500
+steuerstack.de|fin|5400
+stromhandelki.de|eng|5400
+stromnetzki.de|eng|5400
+strompreiski.de|eng|1650
+stromspeicherki.de|eng|5400
+stromstauki.de|eng|0
+stuecklisteki.de|rob|1650
+styroporki.de|log|1650
+subseabotics.ai|aer|0
+subseabotics.com|aer|6500
+subseabotics.de|aer|6500
+subseabotics.eu|aer|6500
+subseacableai.com|eng|5400
+subseacableai.eu|eng|5400
+subseamesh.com|aer|2400
+subseaopsai.com|aer|2650
+subseasync.com|aer|2400
+substationbotics.com|eng|3200
+suchdrohneki.de|aer|1650
+supplychainopsai.com|log|6050
+suturebotics.com|med|3200
+switchgearbotics.com|eng|3200
+systemhauski.de|rob|1650
+taopsai.com|fin|2650
+tarifrechtki.de|fin|1650
+tarifwechselki.de|eng|1650
+taupunktki.de|log|1650
+teamagent.eu|fin|2650
+telemedizinki.de|med|1650
+teleopbotics.com|rob|3200
+terminvergabeki.de|med|1650
+textilebotics.com|rob|3200
+textilki.de|rob|1650
+textilrecyclingki.de|eng|1650
+tgaagent.de|log|2650
+therapieplanki.de|med|1650
+threatbot.eu|reg|2400
+thrusterbotics.com|aer|0
+tiefbauki.de|log|5400
+tiefbaurobotik.de|log|5400
+tierfutterki.de|eng|1650
+tierklinikki.de|med|5400
+tierversicherungki.de|fin|1650
+timberbotics.com|log|3200
+tmsopsai.com|log|2650
+tomosyntheseki.de|med|1650
+tourenplanki.de|log|1650
+trafoki.de|eng|1650
+trassenki.de|eng|1650
+trenchbotics.com|log|3200
+treuhandki.de|fin|5400
+triageki.de|med|1650
+triagerobotics.com|med|3200
+trocknerki.de|rob|1650
+tunnelbauki.de|log|1650
+tunnelbotics.ai|log|0
+tunnelbotics.com|log|4950
+tunnelbotics.de|log|4950
+tunnelbotics.eu|log|4950
+tunnelrobotik.de|log|1650
+turbinebot.ai|eng|0
+turbinebot.de|eng|4950
+turbinebot.eu|eng|4950
+turbinebotics.com|eng|3200
+uhrenki.de|fin|1650
+ultraschallki.de|med|1650
+umsatzsteuerki.de|fin|5400
+umspannwerkki.de|eng|5400
+umzugski.de|log|1650
+underwritingopsai.com|fin|5400
+unterweisungki.de|reg|1650
+urbanmineai.com|eng|2400
+urbanminingbotics.com|eng|3200
+urlaubki.de|fin|1650
+urlaubsplanki.de|fin|1650
+urologeki.de|med|1650
+urologieki.de|med|5400
+ustgki.de|fin|1650
+vergaberechtki.de|fin|5400
+verkehrsrechtki.de|fin|1650
+verpackungski.de|log|1650
+verpackungsrobotik.de|log|1650
+vertragspruefungki.de|fin|1650
+vertriebbot.de|fin|1650
+vesselopsai.com|log|2650
+vetbotics.com|med|3200
+vialbotics.com|med|3200
+vobki.de|log|1650
+vorsteuerki.de|fin|5400
+vppopsai.com|eng|0
+wachdrohnen.de|aer|1650
+wachdrohnenki.de|aer|1650
+waermenetzki.de|eng|1650
+waermepumpenki.de|eng|1650
+waferbotics.ai|rob|0
+waferbotics.com|rob|7150
+waferbotics.de|rob|7150
+waferbotics.eu|rob|7150
+wafermesh.com|rob|0
+wafertwin.com|rob|0
+waldbot.de|eng|1650
+waldki.de|eng|1650
+warnki.de|aer|1650
+wartungpilot.de|rob|2650
+wartungsagent.de|rob|2650
+wartungsdrohne.de|aer|1650
+wartungsdrohnen.de|aer|1650
+wasserki.de|eng|4300
+wasserstoffrobotik.de|eng|0
+wdvski.de|log|1650
+weinbauki.de|eng|1650
+weinbaurobotik.de|eng|1650
+weldcheckai.com|rob|2400
+weldingbotics.com|rob|3200
+weldingops.com|rob|2400
+weldinspectai.com|rob|2400
+werftki.de|log|1650
+werkstoffki.de|rob|1650
+wertstoffbot.de|eng|1650
+wertstoffbot.eu|eng|2400
+wertstoffki.de|eng|2850
+windagent.de|eng|2650
+windparkki.de|eng|1650
+wirtschaftspruefungki.de|fin|5400
+wkaagent.de|eng|2650
+wmsagent.de|log|2650
+wmsopsai.com|log|2650
+wmspilot.de|log|2650
+xn--orthopdieki-q8a.de|med|1650
+xrechnungpilot.de|fin|5850
+yardrobotics.ai|log|0
+yardrobotics.eu|log|3200
+yardrobotics.org|log|3200
+zahnlaborki.de|med|5400
+zeitarbeitki.de|fin|1650
+zellki.de|eng|1650
+zellstoffki.de|rob|1650
+zementki.de|log|1650
+zerspanungski.de|rob|1650
+zertifikatki.de|reg|1650
+zinski.de|fin|4950
+zinssatzki.de|fin|1650
+zkpopsai.com|reg|0
+zockerki.de|fin|1650
+zolltarifki.de|log|1650
+ztnaopsai.com|reg|6050
+zugferdpilot.de|fin|5400
+zutrittki.de|reg|1650
+zytologieki.de|med|1650
+
+
+    `.trim().split("\n").filter(Boolean).map(line => {
+      const [d, s, p] = line.split("|");
+      return { domain: d, sector: s, price: Number(p || 0) };
+    });
+
+    let currentLang = "de";
+    let selectedTld = "all";
+    let selectedSector = "all";
+    let visibleLimit = 60;
+
+    function displayDomain(d) {
+      return d === "xn--orthopdieki-q8a.de" ? "orthopädieki.de" : d;
+    }
+
+    function getFiltered() {
+      const q = document.getElementById("domain-search").value.toLowerCase().trim();
+      return RAW_DOMAINS.filter(item => {
+        const tld = "." + item.domain.split(".").pop();
+        const matchTld = selectedTld === "all" || tld === selectedTld;
+        const matchSector =
+          selectedSector === "all" ||
+          (selectedSector === "top" && item.price === 0) ||
+          item.sector === selectedSector;
+        const label = displayDomain(item.domain).toLowerCase();
+        const matchQ = !q || label.includes(q) || item.domain.includes(q);
+        return matchTld && matchSector && matchQ;
+      });
+    }
+
+    function renderDomains() {
+      const filtered = getFiltered();
+      const grid = document.getElementById("domain-grid");
+      const countEl = document.getElementById("result-count");
+      const moreBtn = document.getElementById("load-more-btn");
+
+      countEl.textContent = currentLang === "de"
+        ? `${filtered.length} Domains gefunden`
+        : `${filtered.length} domains found`;
+
+      grid.innerHTML = "";
+      filtered.slice(0, visibleLimit).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "domain-card";
+        const isOffer = item.price === 0;
+        const priceText = isOffer
+          ? (currentLang === "de" ? "Auf Anfrage" : "Make Offer")
+          : `${item.price.toLocaleString("en-US")} $`;
+        const buyText = isOffer
+          ? (currentLang === "de" ? "Gebot bei Spaceship" : "Offer on Spaceship")
+          : (currentLang === "de" ? "Bei Spaceship kaufen" : "Buy on Spaceship");
+        const inqText = currentLang === "de" ? "Anfragen" : "Inquire";
+        const secLabel = SECTOR_NAMES[item.sector] ? SECTOR_NAMES[item.sector][currentLang] : "";
+
+        card.innerHTML = `
+          <div>
+            <div class="domain-top">
+              <div class="domain-name">${displayDomain(item.domain)}</div>
+              <span class="price-tag ${isOffer ? "offer" : ""}">${priceText}</span>
+            </div>
+            <div class="domain-sector">${secLabel}</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-buy" href="https://${item.domain}" target="_blank" rel="noopener">${buyText}</a>
+            <button class="btn-inq" onclick="selectDomain('${displayDomain(item.domain)}')">${inqText}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (filtered.length > visibleLimit) {
+        moreBtn.style.display = "inline-block";
+        moreBtn.textContent = currentLang === "de"
+          ? `Weitere anzeigen (${filtered.length - visibleLimit} verbleibend)`
+          : `Show more (${filtered.length - visibleLimit} remaining)`;
+      } else {
+        moreBtn.style.display = "none";
+      }
+    }
+
+    function showMore() { visibleLimit += 90; renderDomains(); }
+
+    function selectDomain(name) {
+      const input = document.getElementById("f-domains");
+      input.value = input.value ? `${input.value}, ${name}` : name;
+      document.getElementById("inquiry").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function sendMail() {
+      const domains = document.getElementById("f-domains").value.trim();
+      const message = document.getElementById("f-message").value.trim();
+      const subject = encodeURIComponent(
+        currentLang === "de" ? `Domain-Anfrage: ${domains || "Portfolio"}` : `Domain Inquiry: ${domains || "Portfolio"}`
+      );
+      const body = encodeURIComponent(
+        (currentLang === "de" ? "Gewünschte Domain(s): " : "Desired Domain(s): ") + (domains || "-") + "\n\n" + message
+      );
+      window.location.href = `mailto:info@tomesch-digital.de?subject=${subject}&body=${body}`;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-de").classList.toggle("active", lang === "de");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-de]").forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${lang}`);
+      });
+      document.getElementById("domain-search").placeholder =
+        lang === "de" ? "Domain suchen (z. B. robotik, wafer, dora)..." : "Search domains (e.g. robotics, wafer, dora)...";
+      renderDomains();
+    }
+
+    document.querySelectorAll("#tld-filters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tld-filters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTld = btn.getAttribute("data-tld");
+        visibleLimit = 60;
+        renderDomains();
+      });
+    });
+
+    document.querySelectorAll("#sector-filters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#sector-filters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSector = btn.getAttribute("data-sector");
+        visibleLimit = 60;
+        renderDomains();
+      });
+    });
+
+    document.getElementById("domain-search").addEventListener("input", () => {
+      visibleLimit = 60;
+      renderDomains();
+    });
+
+    renderDomains();
+  </script>
+</body>
+</html>
+
+
