@@ -1,3 +1,6 @@
+
+
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -17,11 +20,6 @@
       --gold: #f59e0b;
       --badge: rgba(59, 130, 246, 0.14);
     }
-.price, .domain-price, .price-badge, [class*="price"] {
-  display: none !important;
-}
-
-  
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -32,8 +30,6 @@
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -89,8 +85,6 @@
       border-color: var(--accent);
       color: #fff;
     }
-
-    /* Hero */
     .hero {
       padding: 60px 0 44px;
       border-bottom: 1px solid var(--border);
@@ -132,8 +126,6 @@
     }
     .stat-value { font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
     .stat-label { color: var(--muted); font-size: 0.92rem; }
-
-    /* Portfolio */
     section { padding: 50px 0; border-bottom: 1px solid var(--border); }
     h2 { font-size: 1.65rem; margin-bottom: 8px; letter-spacing: -0.01em; }
     .section-sub { color: var(--muted); margin-bottom: 22px; font-size: 0.97rem; }
@@ -236,8 +228,6 @@
     }
     .btn-inq:hover { border-color: var(--accent); }
     .load-more-wrap { text-align: center; margin-top: 24px; }
-
-    /* Process */
     .steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -252,8 +242,6 @@
     }
     .step-card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #fff; }
     .step-card p { color: var(--muted); font-size: 0.94rem; }
-
-    /* Form */
     .form-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -285,8 +273,6 @@
       cursor: pointer;
     }
     .submit-btn:hover { background: var(--accent-hover); }
-
-    /* Footer */
     footer { padding: 48px 0 64px; color: var(--muted); font-size: 0.92rem; }
     .legal-grid {
       display: grid;
@@ -308,11 +294,11 @@
       </a>
       <nav class="nav-links">
         <a href="#portfolio" data-de="Portfolio" data-en="Portfolio">Portfolio</a>
+        <a href="webdesign.html" data-de="Websites &amp; KI" data-en="Websites &amp; AI">Websites &amp; KI</a>
         <a href="#process" data-de="Kaufabwicklung" data-en="Acquisition Process">Kaufabwicklung</a>
         <a href="#inquiry" data-de="Anfrage" data-en="Inquiry">Anfrage</a>
         <a href="#imprint" data-de="Impressum" data-en="Imprint">Impressum</a>
-             <a href="webdesign.html" data-de="Websites &amp; KI" data-en="Websites &amp; AI" style="color: #60a5fa; font-weight: 600;">Websites &amp; KI</a>
- </nav>
+      </nav>
       <div class="lang-switch">
         <button class="lang-btn active" id="btn-de" onclick="setLang('de')">🇩🇪 DE</button>
         <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
@@ -323,34 +309,33 @@
   <main>
     <div class="container hero">
       <span class="eyebrow"
-        data-de="B2B Domain-Portfolio · Künstliche Intelligenz &amp; Robotik"
-        data-en="B2B Domain Portfolio · Artificial Intelligence &amp; Robotics">
-        B2B Domain-Portfolio · Künstliche Intelligenz &amp; Robotik
+        data-de="B2B Domain-Portfolio · KI &amp; Robotik"
+        data-en="B2B Domain Portfolio · AI &amp; Robotics">
+        B2B Domain-Portfolio · KI &amp; Robotik
       </span>
       <h1
-        data-de="Kuratierte Premium-Domains für Industrie, KI &amp; Zukunftstechnologien"
-        data-en="Curated Premium Domains for Industry, AI &amp; Future Technologies">
-        Kuratierte Premium-Domains für Industrie, KI &amp; Zukunftstechnologien
+        data-de="Kuratierte Domains für Industrie, KI &amp; Zukunftstechnologien"
+        data-en="Curated Domains for Industry, AI &amp; Future Tech">
+        Kuratierte Domains für Industrie, KI &amp; Zukunftstechnologien
       </h1>
       <p
-        data-de="Über 870 handverlesene .ai-, .com-, .de- und .eu-Domains für Softwarehäuser, Robotik-Hersteller, Energieversorger, Medizin-Tech und RegTech-Unternehmen. Direkter Sofortkauf oder Gebot über Spaceship SellerHub."
-        data-en="Over 870 hand-picked .ai, .com, .de and .eu domains for software companies, robotics manufacturers, energy providers, medtech and RegTech enterprises. Direct purchase or offer via Spaceship SellerHub.">
-
-        Über 870 handverlesene .ai-, .com-, .de- und .eu-Domains für Softwarehäuser, Robotik-Hersteller, Energieversorger, Medizin-Tech und RegTech-Unternehmen. Direkter Sofortkauf oder Gebot über Spaceship SellerHub.
+        data-de="Über 850 ausgewählte .ai-, .com-, .de- und .eu-Domains für Software, Robotik, Energie, Medizin und Compliance – direkt über Spaceship oder auf Anfrage."
+        data-en="Over 850 selected .ai, .com, .de and .eu domains for software, robotics, energy, medtech and compliance – via Spaceship or inquiry.">
+        Über 850 ausgewählte .ai-, .com-, .de- und .eu-Domains für Software, Robotik, Energie, Medizin und Compliance – direkt über Spaceship oder auf Anfrage.
       </p>
 
       <div class="stats">
         <div class="stat-card">
-          <div class="stat-value">871</div>
+          <div class="stat-value">850+</div>
           <div class="stat-label" data-de="Kuratierte B2B-Domains" data-en="Curated B2B Domains">Kuratierte B2B-Domains</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">8</div>
-          <div class="stat-label" data-de="Industrie- &amp; Tech-Sektoren" data-en="Industry &amp; Tech Sectors">Industrie- &amp; Tech-Sektoren</div>
+          <div class="stat-label" data-de="Tech-Sektoren" data-en="Tech Sectors">Tech-Sektoren</div>
         </div>
         <div class="stat-card">
           <div class="stat-value">100 %</div>
-          <div class="stat-label" data-de="Sichere Treuhand-Übergabe" data-en="Secure Escrow Transfer">Sichere Treuhand-Übergabe</div>
+          <div class="stat-label" data-de="Treuhand-Übergabe" data-en="Escrow Transfer">Treuhand-Übergabe</div>
         </div>
       </div>
     </div>
@@ -359,13 +344,13 @@
       <div class="container">
         <h2 data-de="Domain-Portfolio" data-en="Domain Portfolio">Domain-Portfolio</h2>
         <p class="section-sub"
-          data-de="Filtern Sie nach Endung oder Branchen-Sektor – klicken Sie auf „Bei Spaceship kaufen“, um direkt zur geschützten Verkaufsseite zu gelangen."
-          data-en="Filter by extension or industry sector – click “Buy on Spaceship” to go directly to the protected sales page.">
-          Filtern Sie nach Endung oder Branchen-Sektor – klicken Sie auf „Bei Spaceship kaufen“, um direkt zur geschützten Verkaufsseite zu gelangen.
+          data-de="Nach Endung oder Branche filtern und direkt über Spaceship kaufen oder anfragen."
+          data-en="Filter by extension or sector and buy via Spaceship or inquire.">
+          Nach Endung oder Branche filtern und direkt über Spaceship kaufen oder anfragen.
         </p>
 
         <div class="filter-group" id="tld-filters">
-          <button class="filter-btn active" data-tld="all" data-de="Alle Endungen (.ai / .com / .de / .eu)" data-en="All Extensions (.ai / .com / .de / .eu)">Alle Endungen (.ai / .com / .de / .eu)</button>
+          <button class="filter-btn active" data-tld="all" data-de="Alle Endungen" data-en="All Extensions">Alle Endungen</button>
           <button class="filter-btn" data-tld=".ai" data-de="Nur .ai" data-en="Only .ai">Nur .ai</button>
           <button class="filter-btn" data-tld=".com" data-de="Nur .com" data-en="Only .com">Nur .com</button>
           <button class="filter-btn" data-tld=".de" data-de="Nur .de" data-en="Only .de">Nur .de</button>
@@ -374,18 +359,18 @@
 
         <div class="filter-group" id="sector-filters">
           <button class="filter-btn active" data-sector="all" data-de="Alle Sektoren" data-en="All Sectors">Alle Sektoren</button>
-          <button class="filter-btn" data-sector="top" data-de="Top-Highlights (Auf Anfrage)" data-en="Top Highlights (Make Offer)">Top-Highlights (Auf Anfrage)</button>
+          <button class="filter-btn" data-sector="top" data-de="Top-Highlights" data-en="Top Highlights">Top-Highlights</button>
           <button class="filter-btn" data-sector="rob" data-de="Industrie &amp; Robotik" data-en="Industry &amp; Robotics">Industrie &amp; Robotik</button>
           <button class="filter-btn" data-sector="reg" data-de="RegTech &amp; Compliance" data-en="RegTech &amp; Compliance">RegTech &amp; Compliance</button>
           <button class="filter-btn" data-sector="eng" data-de="Energie &amp; Umwelt" data-en="Energy &amp; Environment">Energie &amp; Umwelt</button>
-          <button class="filter-btn" data-sector="aer" data-de="Raumfahrt, Drohnen &amp; Defense" data-en="Aerospace, Drones &amp; Defense">Raumfahrt, Drohnen &amp; Defense</button>
+          <button class="filter-btn" data-sector="aer" data-de="Raumfahrt &amp; Drohnen" data-en="Aerospace &amp; Drones">Raumfahrt &amp; Drohnen</button>
           <button class="filter-btn" data-sector="log" data-de="Bau &amp; Logistik" data-en="Construction &amp; Logistics">Bau &amp; Logistik</button>
-          <button class="filter-btn" data-sector="med" data-de="Medizin &amp; Gesundheit" data-en="Medicine &amp; Healthcare">Medizin &amp; Gesundheit</button>
-          <button class="filter-btn" data-sector="fin" data-de="Recht, Steuern &amp; Finanzen" data-en="Law, Tax &amp; Finance">Recht, Steuern &amp; Finanzen</button>
+          <button class="filter-btn" data-sector="med" data-de="Medizin &amp; Gesundheit" data-en="Medicine &amp; Health">Medizin &amp; Gesundheit</button>
+          <button class="filter-btn" data-sector="fin" data-de="Recht &amp; Finanzen" data-en="Law &amp; Finance">Recht &amp; Finanzen</button>
         </div>
 
         <div class="toolbar">
-          <input type="text" id="domain-search" class="search-box" placeholder="Domain suchen (z. B. robotik, wafer, dora)..." />
+          <input type="text" id="domain-search" class="search-box" placeholder="Domain suchen..." />
           <div class="result-count" id="result-count"></div>
         </div>
 
@@ -398,27 +383,27 @@
 
     <section id="process">
       <div class="container">
-        <h2 data-de="So läuft der sichere Domain-Erwerb ab" data-en="How the Secure Domain Acquisition Works">So läuft der sichere Domain-Erwerb ab</h2>
+        <h2 data-de="Sicherer Domain-Erwerb" data-en="Secure Domain Acquisition">Sicherer Domain-Erwerb</h2>
         <div class="steps">
           <div class="step-card">
-            <h3 data-de="1. Direktauswahl oder Anfrage" data-en="1. Direct Selection or Inquiry">1. Direktauswahl oder Anfrage</h3>
-            <p data-de="Öffnen Sie Ihre Wunsch-Domain direkt über den Button bei Spaceship oder senden Sie eine Paket-Anfrage an info@tomesch-digital.de."
-               data-en="Open your desired domain directly via the Spaceship button or send a bundle inquiry to info@tomesch-digital.de.">
-               Öffnen Sie Ihre Wunsch-Domain direkt über den Button bei Spaceship oder senden Sie eine Paket-Anfrage an info@tomesch-digital.de.
+            <h3 data-de="1. Auswahl oder Anfrage" data-en="1. Selection or Inquiry">1. Auswahl oder Anfrage</h3>
+            <p data-de="Wunsch-Domain direkt über Spaceship öffnen oder per E-Mail an info@tomesch-digital.de anfragen."
+               data-en="Open your domain via Spaceship or inquire by email at info@tomesch-digital.de.">
+               Wunsch-Domain direkt über Spaceship öffnen oder per E-Mail an info@tomesch-digital.de anfragen.
             </p>
           </div>
           <div class="step-card">
-            <h3 data-de="2. Sichere Treuhand-Abwicklung" data-en="2. Secure Escrow Settlement">2. Sichere Treuhand-Abwicklung</h3>
-            <p data-de="Die Zahlung und Übergabe erfolgt treuhänderisch über Spaceship SellerHub (inkl. Mietkauf / Lease-to-Own), Sedo oder Escrow.com."
-               data-en="Payment and transfer are handled in escrow via Spaceship SellerHub (including Lease-to-Own), Sedo, or Escrow.com.">
-               Die Zahlung und Übergabe erfolgt treuhänderisch über Spaceship SellerHub (inkl. Mietkauf / Lease-to-Own), Sedo oder Escrow.com.
+            <h3 data-de="2. Treuhand-Abwicklung" data-en="2. Escrow Settlement">2. Treuhand-Abwicklung</h3>
+            <p data-de="Sichere Zahlung und Übergabe über Spaceship SellerHub, Sedo oder Escrow.com."
+               data-en="Secure payment and transfer via Spaceship SellerHub, Sedo, or Escrow.com.">
+               Sichere Zahlung und Übergabe über Spaceship SellerHub, Sedo oder Escrow.com.
             </p>
           </div>
           <div class="step-card">
-            <h3 data-de="3. Sofortiger Transfer &amp; Rechnung" data-en="3. Immediate Transfer &amp; Invoice">3. Sofortiger Transfer &amp; Rechnung</h3>
-            <p data-de="Nach Zahlungseingang erhalten Sie umgehend den Auth-Code bzw. direkten Account-Push sowie eine ordnungsgemäße Rechnung."
-               data-en="Upon receipt of payment, you immediately receive the auth code or direct account push along with a proper commercial invoice.">
-               Nach Zahlungseingang erhalten Sie umgehend den Auth-Code bzw. direkten Account-Push sowie eine ordnungsgemäße Rechnung.
+            <h3 data-de="3. Transfer &amp; Rechnung" data-en="3. Transfer &amp; Invoice">3. Transfer &amp; Rechnung</h3>
+            <p data-de="Sofortiger Auth-Code oder Account-Push nach Zahlungseingang inklusive Rechnung."
+               data-en="Immediate auth code or account push after payment including invoice.">
+               Sofortiger Auth-Code oder Account-Push nach Zahlungseingang inklusive Rechnung.
             </p>
           </div>
         </div>
@@ -427,62 +412,55 @@
 
     <section id="inquiry">
       <div class="container">
-        <h2 data-de="Direkte Domain-Anfrage senden" data-en="Send Direct Domain Inquiry">Direkte Domain-Anfrage senden</h2>
+        <h2 data-de="Domain-Anfrage senden" data-en="Send Domain Inquiry">Domain-Anfrage senden</h2>
         <p class="section-sub"
-          data-de="Für Paketpreise, individuelle Angebote oder Rückfragen direkt Kontakt aufnehmen."
-          data-en="Contact us directly for package pricing, custom offers, or questions.">
-          Für Paketpreise, individuelle Angebote oder Rückfragen direkt Kontakt aufnehmen.
+          data-de="Kontaktieren Sie uns direkt für Paketpreise oder individuelle Angebote."
+          data-en="Contact us directly for bundle pricing or custom offers.">
+          Kontaktieren Sie uns direkt für Paketpreise oder individuelle Angebote.
         </p>
         <div class="form-card">
           <label for="f-domains" data-de="Gewünschte Domain(s)" data-en="Desired Domain(s)">Gewünschte Domain(s)</label>
           <input type="text" id="f-domains" placeholder="z. B. waferbotics.ai, steuerrechtki.de" />
-          <label for="f-message" data-de="Ihre Nachricht / Preisvorstellung" data-en="Your Message / Offer">Ihre Nachricht / Preisvorstellung</label>
+          <label for="f-message" data-de="Ihre Nachricht" data-en="Your Message">Ihre Nachricht</label>
           <textarea id="f-message" placeholder="Ihre Anfrage oder Preisvorstellung..."></textarea>
           <button class="submit-btn" onclick="sendMail()"
-            data-de="Anfrage per E-Mail öffnen (info@tomesch-digital.de)"
-            data-en="Open Inquiry via Email (info@tomesch-digital.de)">
-            Anfrage per E-Mail öffnen (info@tomesch-digital.de)
+            data-de="Anfrage per E-Mail senden"
+            data-en="Send Inquiry via Email">
+            Anfrage per E-Mail senden
           </button>
         </div>
       </div>
     </section>
   </main>
-
   <footer id="imprint">
     <div class="container legal-grid">
       <div>
-        <h3 data-de="Impressum (Angaben gemäß § 5 DDG)" data-en="Imprint (Information pursuant to § 5 DDG)">Impressum (Angaben gemäß § 5 DDG)</h3>
+        <h3 data-de="Impressum (§ 5 DDG)" data-en="Imprint (§ 5 DDG)">Impressum (§ 5 DDG)</h3>
         <p><strong>Tomesch Digital</strong><br />
           <span data-de="Inhaber: Günter Tomesch" data-en="Owner: Günter Tomesch">Inhaber: Günter Tomesch</span><br />
           Alte Bahnhofstraße 57<br />
           <span data-de="64380 Roßdorf, Deutschland" data-en="64380 Rossdorf, Germany">64380 Roßdorf, Deutschland</span>
         </p>
-        <p>
-          E-Mail: <a href="mailto:info@tomesch-digital.de">info@tomesch-digital.de</a><br />
-          <span data-de="Kontaktformular: Direkt auf dieser Website verfügbar" data-en="Contact Form: Available directly on this website">Kontaktformular: Direkt auf dieser Website verfügbar</span>
-        </p>
+        <p>E-Mail: <a href="mailto:info@tomesch-digital.de">info@tomesch-digital.de</a></p>
         <p class="vat-highlight"
-          data-de="Umsatzsteuer-ID gemäß § 27 a Umsatzsteuergesetz: DE479494736"
-          data-en="VAT ID pursuant to Section 27a German Value Added Tax Act: DE479494736">
-          Umsatzsteuer-ID gemäß § 27 a Umsatzsteuergesetz: DE479494736
+          data-de="USt-IdNr. gemäß § 27 a UStG: DE479494736"
+          data-en="VAT ID pursuant to § 27a UStG: DE479494736">
+          USt-IdNr. gemäß § 27 a UStG: DE479494736
         </p>
       </div>
       <div>
-        <h3 data-de="Markenrechtlicher Hinweis &amp; Datenschutz" data-en="Trademark Notice &amp; Privacy">Markenrechtlicher Hinweis &amp; Datenschutz</h3>
-        <p data-de="Alle angebotenen Domains sind beschreibende Gattungs- und Branchenbegriffe. Sollte ein Dritter dennoch ältere Marken- oder Namensrechte geltend machen, bitten wir vorab um kurze Kontaktaufnahme an info@tomesch-digital.de zur umgehenden Prüfung."
-           data-en="All offered domains are descriptive generic and industry terms. Should a third party nevertheless assert prior trademark or naming rights, we kindly ask you to contact info@tomesch-digital.de in advance for immediate review.">
-           Alle angebotenen Domains sind beschreibende Gattungs- und Branchenbegriffe. Sollte ein Dritter dennoch ältere Marken- oder Namensrechte geltend machen, bitten wir vorab um kurze Kontaktaufnahme an info@tomesch-digital.de zur umgehenden Prüfung.
+        <h3 data-de="Markenrecht &amp; Datenschutz" data-en="Trademarks &amp; Privacy">Markenrecht &amp; Datenschutz</h3>
+        <p data-de="Alle Domains sind beschreibende Branchenbegriffe. Bei Fragen zu älteren Rechten kontaktieren Sie bitte info@tomesch-digital.de."
+           data-en="All domains are descriptive industry terms. For questions regarding prior rights, please contact info@tomesch-digital.de.">
+           Alle Domains sind beschreibende Branchenbegriffe. Bei Fragen zu älteren Rechten kontaktieren Sie bitte info@tomesch-digital.de.
         </p>
-
-        <p data-de="<strong>Datenschutzerklärung (DSGVO):</strong><br>Verantwortlicher: Tomesch Digital, Inhaber: Günter Tomesch, Alte Bahnhofstraße 57, 64380 Roßdorf, E-Mail: info@tomesch-digital.de.<br>Hosting (GitHub Pages): Diese Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf werden technisch bedingt Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, Browsertyp) verarbeitet, um die Auslieferung und Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).<br>Kontakt &amp; externe Links: Diese Website verwendet keine Tracking-Cookies. Bei Kontaktaufnahme per E-Mail werden Ihre Angaben zur Bearbeitung Ihrer Anfrage gespeichert (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Beim Klick auf Kauf-Buttons werden Sie auf externe Plattformen (z. B. Spaceship) weitergeleitet.<br>Ihre Rechte: Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer Daten sowie ein Beschwerderecht bei der zuständigen Datenschutz-Aufsichtsbehörde."
-   data-en="<strong>Privacy Policy (GDPR):</strong><br>Controller: Tomesch Digital, Owner: Günter Tomesch, Alte Bahnhofstraße 57, 64380 Roßdorf, Germany, Email: info@tomesch-digital.de.<br>Hosting (GitHub Pages): This website is hosted via GitHub Pages (GitHub Inc., USA). When accessing this site, technical connection data (e.g., IP address, timestamp, browser type) is processed to ensure delivery and security (Art. 6 (1) (f) GDPR).<br>Contact &amp; External Links: This website does not use tracking cookies. If you contact us via email, your details will be stored to process your inquiry (Art. 6 (1) (b) / (f) GDPR). Clicking purchase buttons redirects you to external marketplaces (e.g., Spaceship).<br>Your Rights: You have the right to access, rectify, erase, or restrict the processing of your personal data at any time, as well as the right to lodge a complaint with a supervisory authority.">
-  <strong>Datenschutzerklärung (DSGVO):</strong><br>Verantwortlicher: Tomesch Digital, Inhaber: Günter Tomesch, Alte Bahnhofstraße 57, 64380 Roßdorf, E-Mail: info@tomesch-digital.de.<br>Hosting (GitHub Pages): Diese Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf werden technisch bedingt Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, Browsertyp) verarbeitet, um die Auslieferung und Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).<br>Kontakt &amp; externe Links: Diese Website verwendet keine Tracking-Cookies. Bei Kontaktaufnahme per E-Mail werden Ihre Angaben zur Bearbeitung Ihrer Anfrage gespeichert (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Beim Klick auf Kauf-Buttons werden Sie auf externe Plattformen (z. B. Spaceship) weitergeleitet.<br>Ihre Rechte: Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer Daten sowie ein Beschwerderecht bei der zuständigen Datenschutz-Aufsichtsbehörde.
-</p>
-
+        <p data-de="Datenschutz (DSGVO): Verantwortlicher ist Günter Tomesch (Anschrift s. links). Hosting über GitHub Pages (GitHub Inc., USA); dabei werden technische Verbindungsdaten zur Sicherheit verarbeitet (Art. 6 Abs. 1 lit. f DSGVO). Keine Tracking-Cookies. Bei E-Mail-Anfragen Verarbeitung gemäß Art. 6 Abs. 1 lit. b/f DSGVO."
+           data-en="Privacy (GDPR): Controller is Günter Tomesch. Hosted via GitHub Pages (GitHub Inc., USA), processing technical connection data for security (Art. 6(1)(f) GDPR). No tracking cookies. Email inquiries processed under Art. 6(1)(b/f) GDPR.">
+           Datenschutz (DSGVO): Verantwortlicher ist Günter Tomesch (Anschrift s. links). Hosting über GitHub Pages (GitHub Inc., USA); dabei werden technische Verbindungsdaten zur Sicherheit verarbeitet (Art. 6 Abs. 1 lit. f DSGVO). Keine Tracking-Cookies. Bei E-Mail-Anfragen Verarbeitung gemäß Art. 6 Abs. 1 lit. b/f DSGVO.
+        </p>
       </div>
     </div>
   </footer>
-
   <script>
     const SECTOR_NAMES = {
       rob: { de: "Industrie & Robotik", en: "Industry & Robotics" },
@@ -495,7 +473,6 @@
     };
 
     const RAW_DOMAINS = `
-
 abbruchrobotik.de|log|1650
 abnahmepro.de|log|1650
 abrechnungki.de|fin|1650
@@ -507,17 +484,17 @@ ackerki.de|eng|1650
 agrarbotik.de|eng|1650
 agrarbotik.eu|eng|2400
 agvopsai.com|log|2650
-aiactpilot.de|reg|0
+aiactpilot.de|reg|2650
 aisolarbotics.ai|eng|0
 akku-werk.de|eng|1650
 altbauki.de|log|1650
 altkleiderki.de|eng|1650
 altlastenki.de|eng|1650
-amragent.de|rob|0
-
+amlagent.de|reg|2650
+amragent.de|log|2650
 analytikki.de|fin|1650
-
-
+angebotbot.de|fin|1650
+angeboteki.de|fin|1650
 angebotpro.de|fin|1650
 angebotserstellungki.de|fin|1650
 anlagenki.de|rob|1650
@@ -636,7 +613,6 @@ cobotload.com|rob|2400
 cobotmark.com|rob|2400
 cobot-miete.de|rob|1650
 cobotopsai.com|rob|2650
-cobotpack.com|rob|2400
 cobotpaint.com|rob|2400
 cobotpick.com|rob|2400
 cobotpress.com|rob|2400
@@ -655,9 +631,6 @@ craagent.de|reg|6500
 craai.eu|reg|7350
 craopsai.com|reg|4300
 crimpbotics.com|rob|3200
-
-
-
 cryptoagilityai.com|reg|0
 csopsai.com|fin|2650
 cspmopsai.com|reg|6050
@@ -916,7 +889,6 @@ laboragent.de|med|2650
 laborautomatik.de|med|2650
 laborpilot.de|med|2650
 laborrobotik.de|med|1650
-
 laborwertki.de|med|1650
 lackierrobotik.de|rob|5400
 lade-roboter.de|eng|1650
@@ -944,7 +916,6 @@ logisticbot.ai|log|0
 logisticbot.de|log|5400
 logisticbot.eu|log|5400
 logistiktwin.de|log|0
-
 lohnabrechnungki.de|fin|5400
 lohnbueroki.de|fin|1650
 lohnsteuerki.de|fin|5400
@@ -1162,7 +1133,6 @@ schaltplanki.de|eng|1650
 schichtagent.de|rob|2650
 schichtki.de|rob|1650
 schichtplanki.de|rob|1650
-
 schienenki.de|log|1650
 schienenrobotik.de|log|1650
 schifffahrtki.de|log|1650
@@ -1198,11 +1168,6 @@ sortierki.de|eng|1650
 sortierrobotik.de|eng|1650
 sortingbotics.com|eng|3200
 sourcingopsai.com|log|5400
-spacebotics.ai|aer|0
-spacebotics.de|aer|0
-spacebotics.eu|aer|0
-
-
 speditionenki.de|log|1650
 speditionki.de|log|1650
 speditionpilot.de|log|2650
@@ -1250,7 +1215,6 @@ taopsai.com|fin|2650
 tarifrechtki.de|fin|1650
 tarifwechselki.de|eng|1650
 taupunktki.de|log|1650
-teamagent.eu|fin|0
 telemedizinki.de|med|1650
 teleopbotics.com|rob|3200
 terminvergabeki.de|med|1650
@@ -1372,8 +1336,6 @@ ztnaopsai.com|reg|6050
 zugferdpilot.de|fin|5400
 zutrittki.de|reg|1650
 zytologieki.de|med|1650
-
-
     `.trim().split("\n").filter(Boolean).map(line => {
       const [d, s, p] = line.split("|");
       return { domain: d, sector: s, price: Number(p || 0) };
@@ -1515,5 +1477,3 @@ zytologieki.de|med|1650
   </script>
 </body>
 </html>
-
-

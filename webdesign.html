@@ -1,211 +1,360 @@
-<!DOCTYPE html>
+ 
 
+<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moderne Unternehmens-Websites | Tomesch Digital – Roßdorf</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moderne Unternehmens-Websites & KI-Texte | Tomesch Digital – Roßdorf</title>
+  <meta name="description" content="Moderne, hochsichere Unternehmens-Websites für Handwerk & Mittelstand in Roßdorf & Rhein-Main – zum klaren Festpreis ohne teure Baukasten-Abos.">
   <style>
-    :root{--bg:#0b1120;--surface:#111827;--light:#1e293b;--primary:#3b82f6;--accent:#10b981;--text:#f8fafc;--muted:#94a3b8;--border:#1e293b}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-    body{background:var(--bg);color:var(--text);line-height:1.6}
-    header{background:rgba(11,17,32,.95);border-bottom:1px solid var(--border);padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;position:sticky;top:0;z-index:50}
-    .brand{font-size:1.25rem;font-weight:800;color:#fff;text-decoration:none}.brand span{color:var(--primary)}
-    nav{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
-    nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}nav a:hover{color:#fff}
-    .nav-cta{background:var(--primary);color:#fff!important;padding:.5rem 1rem;border-radius:6px;font-weight:600}
-    .hero{max-width:960px;margin:0 auto;padding:4rem 5% 3rem;text-align:center}
-    .tag{display:inline-block;background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.3);padding:.35rem .9rem;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:1.2rem}
-    .hero h1{font-size:clamp(1.85rem,4.2vw,2.8rem);line-height:1.2;margin-bottom:1.1rem}
-    .hero p{color:var(--muted);font-size:1.1rem;max-width:720px;margin:0 auto 2rem}
-    .hero-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
-    .btn-p{background:var(--primary);color:#fff;text-decoration:none;padding:.85rem 1.6rem;border-radius:8px;font-weight:700;display:inline-block}
-    .btn-s{background:var(--light);color:#fff;text-decoration:none;padding:.85rem 1.6rem;border-radius:8px;font-weight:600;border:1px solid #334155;display:inline-block}
-    .container{max-width:1080px;margin:0 auto;padding:2rem 5%}
-    section{margin-bottom:4rem}
-    h2{font-size:1.75rem;text-align:center;margin-bottom:.4rem}
-    .sub{text-align:center;color:var(--muted);margin-bottom:2.2rem}
-    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
-    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.7rem}
-    .card.hl{border:2px solid var(--primary);position:relative}
-    .badge{position:absolute;top:-12px;right:20px;background:var(--primary);color:#fff;font-size:.75rem;font-weight:700;padding:.25rem .75rem;border-radius:12px}
-    .step{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:rgba(59,130,246,.2);color:#60a5fa;border-radius:50%;font-weight:800;margin-bottom:.8rem}
-    .price{font-size:2rem;font-weight:800;margin:.7rem 0}.price span{font-size:.9rem;font-weight:400;color:var(--muted)}
-    .card p{color:var(--muted);font-size:.95rem;margin-bottom:1.1rem}
-    .card ul{list-style:none;font-size:.95rem}.card ul li{margin-bottom:.5rem;color:#e2e8f0}
-    .card ul li::before{content:"✓ ";color:var(--accent);font-weight:bold}
-    .domain-box{background:linear-gradient(135deg,#111827 0%,#1e293b 100%);border:1px solid #334155;border-radius:14px;padding:2.2rem}
-    .domain-box h3{font-size:1.5rem;margin-bottom:.7rem}.domain-box p{color:var(--muted);margin-bottom:1.1rem}
-    .domain-box ul{list-style:none;margin-bottom:1.4rem}.domain-box ul li{margin-bottom:.5rem}
-    .domain-box ul li strong{color:#60a5fa}
-    .trust{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-    .trust h4{color:#60a5fa;margin-bottom:.4rem}.trust p{color:var(--muted);font-size:.9rem}
-    .faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:.9rem}
-    details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.4rem}
-    summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
-    summary::after{content:"+";color:var(--primary);font-size:1.4rem}details[open] summary::after{content:"−"}
-    details p{color:var(--muted);margin-top:.7rem;font-size:.95rem}
-    .wizard{background:var(--surface);border:1px solid #334155;border-radius:12px;padding:2rem}
-    .stitle{font-weight:700;margin:1.2rem 0 .6rem}
-    .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem}
-    .opt{border:1px solid #334155;background:var(--bg);color:#e2e8f0;padding:.85rem;border-radius:8px;cursor:pointer;font-weight:600;text-align:center}
-    .opt:hover,.opt.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-    .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:.8rem}
-    input,textarea{width:100%;padding:.85rem;border:1px solid #334155;background:var(--bg);color:#fff;border-radius:6px;font-size:1rem}
-    .sbtn{margin-top:1.4rem;width:100%;background:var(--accent);color:#052e16;border:none;padding:1rem;font-size:1.1rem;font-weight:800;border-radius:8px;cursor:pointer}
-    .anchor{text-align:center;color:var(--muted);font-size:.88rem;margin-top:.9rem}
-    footer{border-top:1px solid var(--border);padding:2.2rem 5%;text-align:center;color:var(--muted);font-size:.88rem}
-    footer a{color:#60a5fa;text-decoration:none}
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      max-width: 1080px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .hero {
+      padding: 64px 0 56px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+    .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    section { padding: 60px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+    .section-head h2 { font-size: 1.9rem; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      position: relative;
+    }
+    .card.featured { border: 2px solid var(--accent); box-shadow: 0 10px 25px rgba(37, 99, 235, 0.08); }
+    .badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .price { font-size: 2rem; font-weight: 800; margin: 12px 0; }
+    .price span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    ul.check-list { list-style: none; margin-top: 18px; }
+    ul.check-list li { padding: 6px 0; color: var(--text); }
+    ul.check-list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+    .footnote { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 24px; }
   </style>
 </head>
 <body>
-  <header>
-    <a href="index.html" class="brand">TOMESCH <span>DIGITAL</span></a>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">TOMESCH DIGITAL</a>
     <nav>
-      <a href="index.html">Domain-Portfolio (871)</a>
-      <a href="#pakete">Festpreise</a>
+      <a href="index.html">Domain-Portfolio</a>
+      <a href="#preise">Festpreise</a>
       <a href="#ablauf">Ablauf</a>
       <a href="#faq">FAQ</a>
       <a href="#anfrage" class="nav-cta">Vorschau anfordern</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <div class="hero">
-    <span class="tag">Für Handwerk, Mittelstand & Dienstleister · Roßdorf & Rhein-Main</span>
-    <h1>Moderne, hochsichere Unternehmens-Websites – ohne laufende Serverkosten</h1>
-    <p>Viele gute Betriebe verlieren online Kunden durch veraltete Baukästen, fehlende SSL-Zertifikate oder schlechte Handy-Ansichten. Wir erstellen Ihren neuen Auftritt schlüsselfertig in wenigen Tagen zum klaren Festpreis.</p>
-    <div class="hero-btns">
-      <a href="#anfrage" class="btn-p">Kostenlosen Design-Entwurf anfragen</a>
-      <a href="#pakete" class="btn-s">Festpreise ansehen</a>
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">Websites &amp; KI-Texterstellung · Handwerk &amp; Mittelstand · Roßdorf &amp; Rhein-Main</span>
+    <h1>Moderne, hochsichere Unternehmens-Websites – ohne teure Baukasten-Abos</h1>
+    <p>Viele gute Betriebe verlieren online Kunden durch veraltete Technik, fehlende SSL-Zertifikate oder schlechte Handy-Ansichten. Wir erstellen Ihren neuen Auftritt mit KI-gestützten, verkaufsstarken Texten schlüsselfertig zum klaren Festpreis.</p>
+    <div class="btn-group">
+      <a href="#anfrage" class="btn btn-primary">Kostenlose Startseiten-Vorschau anfragen</a>
+      <a href="#preise" class="btn btn-secondary">Festpreise ansehen</a>
     </div>
   </div>
+</section>
 
-  <main class="container">
-    <section id="pakete">
+<section id="preise">
+  <div class="container">
+    <div class="section-head">
       <h2>Klare Festpreise ohne versteckte Abo-Fallen</h2>
-      <p class="sub">Alle Preise zzgl. gesetzl. MwSt. · Inklusive ordnungsgemäßer deutscher Rechnung</p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Starter-Onepager</h3>
-          <div class="price">890 € <span>einmalig</span></div>
-          <p>Ideal für Handwerksbetriebe & Dienstleister, die sofort professionell und mobilfreundlich auftreten wollen.</p>
-          <ul>
-            <li>Moderne Startseite mit allen Leistungen</li>
-            <li>Perfekte Darstellung auf Smartphone & PC</li>
-            <li>3-Klick-Schnellanfrage für Kunden</li>
-            <li>SSL-Sicherheitszertifikat (https://)</li>
-            <li>0 € monatliche Hosting-Gebühren</li>
-          </ul>
-        </div>
-        <div class="card hl">
-          <div class="badge">Beliebtestes Paket</div>
-          <h3>Business-Komplettpaket</h3>
-          <div class="price">1.390 € <span>einmalig</span></div>
-          <p>Der komplette digitale Auftritt inklusive Unterseiten, Bildergalerie und lokaler Google-Optimierung.</p>
-          <ul>
-            <li>Startseite + bis zu 4 Unterseiten</li>
-            <li>Einbau Ihrer Projekt- & Referenzfotos</li>
-            <li>3-Klick-Anfrage-Assistent</li>
-            <li>Domain-Umleitungen & E-Mail-Check</li>
-            <li>Lokale Suchmaschinen-Optimierung (SEO)</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Rundum-Sorglos-Service</h3>
-          <div class="price">39 € <span>/ Monat (optional)</span></div>
-          <p>Sie konzentrieren sich auf Ihre Baustellen und Kunden – wir kümmern uns auf Zuruf um alles Digitale.</p>
-          <ul>
-            <li>Text-, Foto- & Stellenanzeigen-Änderungen</li>
-            <li>Laufende Erreichbarkeits-Überwachung</li>
-            <li>Automatische Backup-Sicherung</li>
-            <li>SSL- & Domain-Pflege</li>
-            <li>Monatlich kündbar</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <section id="ablauf">
-      <h2>In 4 einfachen Schritten zu Ihrer neuen Website</h2>
-      <p class="sub">Ohne Fachchinesisch und ohne langen Zeitaufwand für Sie</p>
-      <div class="grid-4">
-        <div class="card"><div class="step">1</div><h3>Kostenlosen Entwurf anfordern</h3><p>Sie nennen uns kurz Ihren Betrieb und Ihre Wünsche. Wir erstellen einen ersten Design-Vorschlag – völlig unverbindlich.</p></div>
-        <div class="card"><div class="step">2</div><h3>Texte & Bilder abstimmen</h3><p>Gefällt Ihnen der Entwurf, senden Sie uns einfach Ihre Fotos und Infos per E-Mail oder WhatsApp. Den Feinschliff der Texte übernehmen wir.</p></div>
-        <div class="card"><div class="step">3</div><h3>Prüfung & Freigabe</h3><p>Sie sehen sich die fertige Website in Ruhe auf Ihrem Smartphone und PC an. Erst wenn Sie zu 100 % zufrieden sind, schalten wir sie live.</p></div>
-        <div class="card"><div class="step">4</div><h3>Online gehen & Kunden gewinnen</h3><p>Wir kümmern uns um Domain, SSL-Verschlüsselung und die Anmeldung bei Google. Ihre neue Seite ist sofort startklar.</p></div>
-      </div>
-    </section>
+      <p>Angebot für Gewerbe, Handwerk &amp; Selbstständige · Alle Preise zzgl. gesetzl. MwSt. · Inkl. deutscher Rechnung</p>
+    </div>
 
-    <section class="domain-box">
-      <h3>Noch keine passende Internetadresse?</h3>
-      <p>Wählen Sie aus über 870 starken Branchen- und Regional-Domains direkt aus unserem eigenen Bestand.</p>
-      <ul>
-        <li>✓ <strong>Sofort verfügbar:</strong> Kein langes Warten oder komplizierte Verhandlungen mit Vorbesitzern.</li>
-        <li>✓ <strong>Stark für Google:</strong> Einprägsame Namen mit Orts- oder Branchenbezug schaffen sofort Vertrauen bei Kunden.</li>
-        <li>✓ <strong>Alles aus einer Hand:</strong> Auf Wunsch sichern Sie sich Ihre Wunsch-Domain direkt im Paket mit Ihrer neuen Website.</li>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Starter-Onepager</h3>
+        <div class="price">890 € <span>einmalig</span></div>
+        <p style="color:var(--muted);">Ideal für Handwerksbetriebe &amp; Dienstleister, die sofort professionell und mobilfreundlich auftreten wollen.</p>
+        <ul class="check-list">
+          <li>Moderne Startseite + KI-gestützte Texte</li>
+          <li>Perfekte Darstellung auf Smartphone &amp; PC</li>
+          <li>3-Klick-Schnellanfrage direkt in Ihr E-Mail-Postfach</li>
+          <li>Inkl. Impressum- &amp; Datenschutz-Seite*</li>
+          <li>Inkl. 2 Korrekturschleifen vor Liveschaltung</li>
+          <li>Einrichtung auf Ihrem Hosting / Cloudflare</li>
+        </ul>
+      </div>
+
+      <div class="card featured">
+        <span class="badge">Beliebtestes Paket</span>
+        <h3>Business-Komplettpaket</h3>
+        <div class="price">1.390 € <span>einmalig</span></div>
+        <p style="color:var(--muted);">Der komplette digitale Auftritt inklusive Unterseiten, Bildergalerie und lokaler Google-Optimierung.</p>
+        <ul class="check-list">
+          <li>Startseite + bis zu 4 Unterseiten</li>
+          <li>KI-optimierte Fachtexte &amp; lokale SEO</li>
+          <li>Anfrage-Assistent mit Projektdetails &amp; Foto-Upload</li>
+          <li>Einbau Ihrer Projekt- &amp; Referenzfotos</li>
+          <li>Inkl. Impressum- &amp; Datenschutz-Seite*</li>
+          <li>Inkl. 2 Korrekturschleifen vor Liveschaltung</li>
+          <li>Domain-Umleitungen &amp; SSL-Einrichtung</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footnote">
+      *Technische Einbindung von Impressum &amp; Datenschutzerklärung nach Ihren Firmendaten; für die inhaltliche Richtigkeit Ihrer Betriebsdaten bleibt der Auftraggeber verantwortlich.<br>
+      Spätere Änderungen (z. B. neue Fotos oder Stellenanzeigen) setzen wir flexibel auf Zuruf zu klaren Pauschalen ab 49 € zzgl. MwSt. um.
+    </p>
+  </div>
+</section>
+<section id="ablauf" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <h2>So läuft Ihr Projekt ab</h2>
+      <p>Klarer Ablauf ohne Fachchinesisch und mit minimalem Zeitaufwand für Ihren Betrieb</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <strong>1. Startseiten-Entwurf anfordern</strong>
+        <p style="color:var(--muted); margin-top:8px;">Sie nennen uns kurz Ihren Betrieb und Ihre Wünsche. Wir gestalten einen ersten, unverbindlichen Startseiten-Entwurf.</p>
+      </div>
+      <div class="card">
+        <strong>2. Inhalte &amp; Bilder abstimmen</strong>
+        <p style="color:var(--muted); margin-top:8px;">Gefällt Ihnen der Entwurf, senden Sie uns Fotos und Stichpunkte per E-Mail. Wir formulieren daraus passende Fachtexte.</p>
+      </div>
+      <div class="card">
+        <strong>3. Prüfung &amp; Freigabe</strong>
+        <p style="color:var(--muted); margin-top:8px;">Sie testen die komplette Seite inkl. Rechtstexten in Ruhe auf Handy und PC. Erst nach Ihrer Freigabe schalten wir sie live.</p>
+      </div>
+      <div class="card">
+        <strong>4. Liveschaltung &amp; Eigentum</strong>
+        <p style="color:var(--muted); margin-top:8px;">Einrichtung auf Ihrem eigenen Hosting- oder Cloudflare-Konto samt SSL. Alle Nutzungsrechte und Konten liegen bei Ihnen.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:32px; background:#f8fafc;">
+      <h3>Passende Internetadresse gesucht?</h3>
+      <p style="color:var(--muted); margin:10px 0 14px;">Wählen Sie aus über 870 Branchen- und Regional-Domains aus unserem Portfolio – bequem auf deutscher Rechnung oder über Spaceship.</p>
+      <ul class="check-list" style="margin-bottom:18px;">
+        <li><strong>Direkt verfügbar:</strong> Keine langen Verhandlungen mit Vorbesitzern.</li>
+        <li><strong>Regional &amp; einprägsam:</strong> Klare Namen schaffen sofort Vertrauen bei Kunden.</li>
+        <li><strong>Bestehende Domain nutzbar:</strong> Ihre vorhandene Adresse binden wir problemlos ein.</li>
       </ul>
-      <a href="index.html" class="btn-p">Verfügbare Domains ansehen</a>
-    </section>
+      <a href="index.html" class="btn btn-secondary">Verfügbare Domains ansehen</a>
+    </div>
 
-    <section class="trust">
-      <div><h4>100 % Statische Hochsicherheit</h4><p>Keine anfälligen WordPress-Plugins und keine Datenbank auf der Website – praktisch unangreifbar für Hacker und völlig getrennt von Ihrer Büro-IT.</p></div>
-      <div><h4>Rasend schnelle Ladezeit</h4><p>Schlanker Code sorgt dafür, dass Ihre Seite auf jedem Smartphone sofort öffnet – ein entscheidender Vorteil bei Google.</p></div>
-      <div><h4>Persönlich aus Roßdorf</h4><p>Kein anonymes Callcenter: Direkter Ansprechpartner vor Ort im Raum Darmstadt-Dieburg – unkompliziert per E-Mail oder Telefon.</p></div>
-    </section>
+    <div class="grid-3" style="margin-top:32px;">
+      <div class="card">
+        <h4>Statische Hochsicherheit</h4>
+        <p style="color:var(--muted); margin-top:8px;">Saubere Programmierung ohne anfällige Baukasten-Plugins oder Datenbank – deutlich besser geschützt als herkömmliche Systeme.</p>
+      </div>
+      <div class="card">
+        <h4>KI-Texte &amp; regionale SEO</h4>
+        <p style="color:var(--muted); margin-top:8px;">Aus Ihren Stichpunkten entstehen verständliche, suchmaschinenoptimierte Texte für Ihre Region.</p>
+      </div>
+      <div class="card">
+        <h4>Direkt vor Ort in Roßdorf</h4>
+        <p style="color:var(--muted); margin-top:8px;">Kein anonymes Callcenter: Persönliche Betreuung im Raum Darmstadt-Dieburg per E-Mail.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section id="faq">
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
       <h2>Häufig gestellte Fragen</h2>
-      <p class="sub">Klare Antworten auf die wichtigsten Fragen vorab</p>
-      <div class="faq">
-        <details><summary>Warum fallen bei Ihnen keine monatlichen Hosting-Gebühren an?</summary><p>Wir setzen auf moderne statische Web-Technologie statt schwerfälliger Baukästen oder Datenbank-Systeme. Dadurch lässt sich Ihre Website extrem effizient und sicher ausliefern – diesen Kostenvorteil geben wir direkt an Sie weiter. Sie zahlen lediglich Ihre normale Domain-Gebühr (meist ca. 10–15 € pro Jahr) direkt bei Ihrem Anbieter.</p></details>
-        <details><summary>Was passiert, wenn ich später einmal Texte oder Bilder ändern möchte?</summary><p>Kein Problem. Wenn Sie unseren optionalen Rundum-Sorglos-Service (39 €/Monat) nutzen, erledigen wir alle Änderungen auf Zuruf innerhalb von 24 Stunden. Ohne Service-Paket führen wir Anpassungen jederzeit fair und transparent nach Aufwand durch.</p></details>
-        <details><summary>Gehört die Website nach der Bezahlung komplett mir?</summary><p>Ja, zu 100 %. Sie erhalten alle Rechte an Ihrer Website und bleiben selbstverständlich alleiniger Inhaber Ihrer Domain. Es gibt keine Knebelverträge und keine versteckten Abhängigkeiten.</p></details>
-        <details><summary>Muss ich die Texte für meine Website selbst schreiben?</summary><p>Nein. Sie liefern uns lediglich Stichpunkte zu Ihren Leistungen und ein paar Fotos Ihrer Arbeit – wir formulieren daraus verkaufsstarke, verständliche Texte, die genau Ihre Kunden ansprechen.</p></details>
-        <details><summary>Wie schnell ist meine neue Website fertig?</summary><p>In der Regel steht Ihr fertiger Auftritt innerhalb von 5 bis 10 Werktagen, sobald uns Ihre Fotos und Basis-Infos vorliegen.</p></details>
-      </div>
-    </section>
+      <p>Alle wichtigen Antworten zu Ablauf, Kosten und Rechten</p>
+    </div>
 
-    <section id="anfrage" class="wizard">
-      <h2>Unverbindliche Anfrage oder Muster-Entwurf</h2>
-      <p class="sub">Wählen Sie Ihr Interesse – wir melden uns kurzfristig bei Ihnen zurück.</p>
-      <div class="stitle">1. Wofür interessieren Sie sich?</div>
-      <div class="opts">
-        <div class="opt active" onclick="sel(this)">Starter-Onepager (890 €)</div>
-        <div class="opt" onclick="sel(this)">Business-Paket (1.390 €)</div>
-        <div class="opt" onclick="sel(this)">Domain + Website Kombi</div>
-        <div class="opt" onclick="sel(this)">Erstmal nur Beratung</div>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Warum fallen keine laufenden Abo-Gebühren an?</h4>
+        <p style="color:var(--muted); margin-top:8px;">Unsere Seiten laufen schlank auf Ihrem eigenen Hosting (z. B. IONOS/Strato) oder Ihrem kostenlosen Cloudflare-Pages-Konto – ohne monatliche Gebühren an uns.</p>
       </div>
-      <div class="stitle">2. Ihre Kontaktdaten</div>
-      <div class="frow">
-        <input type="text" id="firma" placeholder="Firma / Betrieb *" required />
-        <input type="text" id="partner" placeholder="Ansprechpartner *" required />
-        <input type="tel" id="tel" placeholder="Telefonnummer (für Rückfragen) *" required />
+      <div class="card">
+        <h4>Wie werden spätere Änderungen abgerechnet?</h4>
+        <p style="color:var(--muted); margin-top:8px;">Da keine laufenden System-Updates nötig sind, setzen wir Änderungen flexibel nach Bedarf um: kleine Text- oder Foto-Anpassungen für 49 € pauschal, neue Bereiche (z. B. Stellenanzeigen) für 79 € pauschal und neue Unterseiten ab 149 € (alle Preise zzgl. MwSt.).</p>
       </div>
-      <div class="frow">
-        <input type="email" id="mail" placeholder="E-Mail-Adresse *" required />
-        <input type="text" id="web" placeholder="Optional: Aktuelle Website oder Wunsch-Domain" />
+      <div class="card">
+        <h4>Was ist mit Impressum und Datenschutz?</h4>
+        <p style="color:var(--muted); margin-top:8px;">Wir binden beide Rechtstexte technisch fertig für Sie ein. Sie liefern uns Ihre Firmendaten – für deren inhaltliche Richtigkeit bleiben Sie als Inhaber verantwortlich.</p>
       </div>
-      <div style="margin-top:1rem"><textarea id="msg" rows="2" placeholder="Kurze Nachricht (optional)"></textarea></div>
-      <button class="sbtn" onclick="sendWeb()">Jetzt kostenlosen Entwurf anfordern</button>
-      <p class="anchor">100 % unverbindlich · Keine Weitergabe Ihrer Daten · Persönliche Rückmeldung innerhalb von 24 Stunden aus Roßdorf.</p>
-    </section>
-  </main>
+      <div class="card">
+        <h4>Welche Rechte erhalte ich an meiner Website?</h4>
+        <p style="color:var(--muted); margin-top:8px;">Sie erhalten alle zeitlich und räumlich unbegrenzten Nutzungsrechte an Ihrer fertigen Website und bleiben alleiniger Inhaber Ihrer Domain und Ihres Kontos.</p>
+      </div>
+      <div class="card">
+        <h4>Wie lange dauert die Umsetzung?</h4>
+        <p style="color:var(--muted); margin-top:8px;">Je nach Umfang und aktueller Auftragslage steht Ihre fertige Website in der Regel innerhalb von 1 bis 3 Wochen, sobald uns Ihre Fotos und Firmendaten vorliegen.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <p><strong>Tomesch Digital</strong> · Inhaber: Günter Tomesch · Alte Bahnhofstraße 57 · 64380 Roßdorf</p>
-    <p style="margin-top:.4rem">E-Mail: <a href="mailto:info@tomesch-digital.de">info@tomesch-digital.de</a> · <a href="index.html">Startseite &amp; Impressum</a></p>
-  </footer>
+<section id="anfrage" style="background:#fff; border-top:1px solid var(--border);">
+  <div class="container" style="max-width:680px;">
+    <div class="section-head">
+      <h2>Unverbindlichen Startseiten-Entwurf anfordern</h2>
+      <p>Wählen Sie Ihr Paket – wir melden uns zeitnah bei Ihnen zurück.</p>
+    </div>
 
-  <script>
-    let paket="Starter-Onepager (890 €)";
-    function sel(el){el.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.remove("active"));el.classList.add("active");paket=el.innerText}
-    function sendWeb(){
-      const f=document.getElementById("firma").value||"-",p=document.getElementById("partner").value||"-",t=document.getElementById("tel").value||"-",m=document.getElementById("mail").value||"-",w=document.getElementById("web").value||"Keine",n=document.getElementById("msg").value||"-";
-      const s=encodeURIComponent("Website-Anfrage: "+paket+" – "+f);
-      const b=encodeURIComponent("Guten Tag Herr Tomesch,\n\nüber tomesch-digital.de/webdesign.html ist folgende Anfrage eingegangen:\n\n• Paket: "+paket+"\n• Firma: "+f+"\n• Ansprechpartner: "+p+"\n• Telefon: "+t+"\n• E-Mail: "+m+"\n• Website/Domain: "+w+"\n• Nachricht: "+n+"\n");
-      window.location.href="mailto:info@tomesch-digital.de?subject="+s+"&body="+b;
-    }
-  </script>
+    <form id="anfrageForm" class="card" onsubmit="sendMail(event)">
+      <label style="display:block; font-weight:600; margin-bottom:8px;">1. Wofür interessieren Sie sich?</label>
+      <select id="paket" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; margin-bottom:18px; font-size:1rem;">
+        <option value="Starter-Onepager (890 €)">Starter-Onepager (890 €)</option>
+        <option value="Business-Paket (1.390 €)">Business-Komplettpaket (1.390 €)</option>
+        <option value="Domain + Website Kombi">Domain + Website Kombi</option>
+        <option value="Erstmal nur Beratung">Erstmal nur Beratung</option>
+      </select>
+
+      <label style="display:block; font-weight:600; margin-bottom:8px;">2. Ihre Kontaktdaten &amp; Betrieb</label>
+      <input type="text" id="name" placeholder="Ihr Name / Firmenname" required style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; margin-bottom:12px; font-size:1rem;">
+      <input type="email" id="email" placeholder="Ihre E-Mail-Adresse" required style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; margin-bottom:12px; font-size:1rem;">
+      <textarea id="message" rows="4" placeholder="Kurze Infos zu Ihrem Betrieb oder Ihrer Wunsch-Domain" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; margin-bottom:18px; font-size:1rem;"></textarea>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;">Jetzt unverbindlichen Entwurf anfordern</button>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:12px; text-align:center;">
+        100 % unverbindlich · Vertrauliche Verarbeitung nach DSGVO gemäß unserer <a href="index.html#datenschutz" style="color:var(--accent);">Datenschutzerklärung</a> · Zeitnahe Rückmeldung aus Roßdorf.
+      </p>
+    </form>
+
+    <script>
+      function sendMail(e) {
+        e.preventDefault();
+        const paket = document.getElementById('paket').value;
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const msg = document.getElementById('message').value;
+        const subject = encodeURIComponent('Website-Anfrage: ' + paket + ' – ' + name);
+        const body = encodeURIComponent(
+          'Paket: ' + paket + '\n' +
+          'Name / Betrieb: ' + name + '\n' +
+          'E-Mail: ' + email + '\n\n' +
+          'Nachricht:\n' + msg
+        );
+        window.location.href = 'mailto:info@tomesch-digital.de?subject=' + subject + '&body=' + body;
+      }
+    </script>
+  </div>
+</section>
+
+<footer style="padding:32px 20px; text-align:center; font-size:0.9rem; color:var(--muted); border-top:1px solid var(--border);">
+  <div class="container">
+    <strong>Tomesch Digital</strong> · Inhaber: Günter Tomesch · Alte Bahnhofstraße 57 · 64380 Roßdorf<br>
+    E-Mail: <a href="mailto:info@tomesch-digital.de" style="color:var(--accent);">info@tomesch-digital.de</a> ·
+    <a href="index.html#impressum" style="color:var(--accent);">Impressum</a> ·
+    <a href="index.html#datenschutz" style="color:var(--accent);">Datenschutz</a>
+  </div>
+</footer>
+
 </body>
 </html>
-
