@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steuerkanzlei Robert Bauer – Steuerberater in Roßdorf</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f2942;
+      --accent: #1d63b8;
+      --accent-light: #e0f2fe;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .preview-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 0.6rem 1rem;
+    }
+    .preview-banner strong { color: #38bdf8; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.25rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .logo span { color: var(--accent); font-weight: 600; }
+    .nav-links { display: flex; gap: 1.25rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary) !important;
+      border: 1.5px solid var(--primary);
+    }
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.15; color: var(--primary); margin-bottom: 1rem; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.05);
+    }
+    .info-card h3 { color: var(--primary); margin-bottom: 0.75rem; font-size: 1.1rem; }
+    .info-list { list-style: none; font-size: 0.9rem; }
+    .info-list li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-align: right;
+    }
+    .info-list li span { text-align: left; color: var(--muted); }
+    .info-list li:last-child { border-bottom: none; }
+    section { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    .section-title { font-size: 1.7rem; color: var(--primary); margin-bottom: 0.35rem; }
+    .section-sub { color: var(--muted); margin-bottom: 1.75rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .card h3 { color: var(--primary); margin-bottom: 0.6rem; font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .service-highlight {
+      background: #f1f5f9;
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+    }
+    .contact-box {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .contact-box h2 { font-size: 1.65rem; margin-bottom: 0.75rem; }
+    .contact-box p { color: #cbd5e1; margin-bottom: 0.85rem; }
+    .notice-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid #38bdf8;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      border-radius: 4px;
+      margin-top: 1rem;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .form-grid .full { grid-column: 1 / -1; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    footer {
+      background: #0b1c2d;
+      color: #cbd5e1;
+      padding: 2rem 1.25rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .demo-note {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      max-width: 520px;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 820px) {
+      .hero, .contact-box { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-banner">
+    <strong>Unverbindlicher Design-Entwurf</strong> für die Steuerkanzlei Robert Bauer · Erstellt von Tomesch Digital (Roßdorf)
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="logo">Steuerkanzlei <span>Robert Bauer</span></a>
+      <div class="nav-links">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#service">Service &amp; Ablauf</a>
+        <a href="#kanzlei">Kanzlei &amp; Kontakt</a>
+        <a href="#termin" class="btn">Erstgespräch anfragen</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="badge">Steuerberatung in Roßdorf &amp; Umgebung · Seit 2011</span>
+      <h1>Kompetente Steuerberatung – persönlich, flexibel &amp; digital.</h1>
+      <p>Wir unterstützen Unternehmen, Freiberufler und Privatpersonen bei allen steuerlichen und betriebswirtschaftlichen Fragen. Durch eine gründliche Analyse Ihrer wirtschaftlichen und persönlichen Verhältnisse entwickeln wir maßgeschneiderte Lösungen – im Burgweg oder direkt bei Ihnen vor Ort.</p>
+      <div class="hero-actions">
+        <a href="#termin" class="btn">Kostenfreies Erstgespräch</a>
+        <a href="#leistungen" class="btn btn-outline">Unsere Leistungen</a>
+      </div>
+    </div>
+
+    <div class="info-card" id="kanzlei">
+      <h3>Kanzlei &amp; Erreichbarkeit</h3>
+      <ul class="info-list">
+        <li><span>Adresse</span><strong>Burgweg 6, 64380 Roßdorf</strong></li>
+        <li><span>Telefon</span><strong><a href="tel:06154603360" style="color:inherit;text-decoration:none;">06154 603360</a></strong></li>
+        <li><span>Mobil</span><strong><a href="tel:015161053084" style="color:inherit;text-decoration:none;">0151 61053084</a></strong></li>
+        <li><span>E-Mail</span><strong>info@bauer-steuerberater.com</strong></li>
+        <li><span>Termine</span><strong>Kanzlei, vor Ort &amp; Wochenende</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="leistungen">
+    <h2 class="section-title">Unsere Beratungsschwerpunkte</h2>
+    <p class="section-sub">Individuelle Gestaltungsberatung für Mittelstand, Handwerk, Freiberufler und Privatpersonen.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Steuererklärungen &amp; Jahresabschlüsse</h3>
+        <p>Erstellung von betrieblichen und privaten Steuererklärungen, Bilanzen sowie Einnahmen-Überschuss-Rechnungen auf Basis Ihrer individuellen Gesamtsituation.</p>
+      </div>
+      <div class="card">
+        <h3>Finanz- &amp; Lohnbuchhaltung</h3>
+        <p>Laufende Buchführung, Lohn- und Gehaltsabrechnungen sowie digitale Belegübergabe für stets transparente Zahlen im laufenden Geschäftsjahr.</p>
+      </div>
+      <div class="card">
+        <h3>Betriebswirtschaftliche Beratung</h3>
+        <p>Ganzheitliche Begleitung bei Existenzgründung, Rechtsformwahl, Investitionsentscheidungen und Unternehmensnachfolge in der Region Darmstadt-Dieburg.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="service-highlight">
+      <h2 class="section-title">Unser Service-Versprechen</h2>
+      <p class="section-sub">Beratung, die sich Ihren Bedürfnissen und Ihrem Zeitplan anpasst.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Kostenfreies Erstgespräch</h3>
+          <p>Lernen Sie uns unverbindlich kennen. Vor jeder Beratung analysieren wir sorgfältig Ihre steuerliche, rechtliche und wirtschaftliche Ausgangslage.</p>
+        </div>
+        <div class="card">
+          <h3>Vor Ort &amp; am Wochenende</h3>
+          <p>Nach Absprache beraten wir Sie auch am Wochenende sowie flexibel bei Ihnen zu Hause oder direkt in Ihren Geschäftsräumen.</p>
+        </div>
+        <div class="card">
+          <h3>Digital &amp; Persönlich</h3>
+          <p>Kombinieren Sie moderne digitale Belegprozesse mit der verlässlichen Nähe einer seit 2011 etablierten Roßdorfer Kanzlei.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termin">
+    <div class="contact-box">
+      <div>
+        <h2>Unverbindliches Erstgespräch</h2>
+        <p>Schildern Sie uns kurz Ihr Anliegen. Wir melden uns zeitnah zur persönlichen Terminvereinbarung bei Ihnen zurück.</p>
+        <p style="font-size:0.95rem;">
+          Telefon: <strong>06154 603360</strong><br />
+          Mobil: <strong>0151 61053084</strong>
+        </p>
+        <div class="notice-pill">
+          <strong>Hinweis:</strong> Aus Qualitätsgründen findet keine reine telefonische Beratung statt – wir nehmen uns persönlich Zeit für Ihren Fall.
+        </div>
+      </div>
+
+      <form class="form-grid" onsubmit="event.preventDefault(); alert('Vorschau-Hinweis: Im Live-Betrieb wird diese Anfrage direkt verschlüsselt an Ihre Kanzlei-E-Mail gesendet.');">
+        <select required aria-label="Mandantentyp">
+          <option value="">Ich bin…</option>
+          <option>Unternehmen / Gewerbe</option>
+          <option>Freiberufler / Selbstständig</option>
+          <option>Privatperson</option>
+          <option>Existenzgründer</option>
+        </select>
+
+        <select required aria-label="Anliegen">
+          <option value="">Thema wählen…</option>
+          <option>Steuererklärung / Abschluss</option>
+          <option>Laufende Buchhaltung</option>
+          <option>Existenzgründung / Gestaltung</option>
+          <option>Sonstige Beratung</option>
+        </select>
+
+        <select class="full" required aria-label="Terminort">
+          <option value="">Bevorzugter Terminort…</option>
+          <option>In der Kanzlei (Burgweg 6, Roßdorf)</option>
+          <option>Bei mir vor Ort (Zuhause / Firma)</option>
+          <option>Bitte um Rückruf zur Absprache</option>
+        </select>
+
+        <input type="text" placeholder="Ihr Name / Firma" required />
+        <input type="tel" placeholder="Telefon für Rückruf" required />
+        <input type="email" class="full" placeholder="Ihre E-Mail-Adresse" required />
+        <button type="submit" class="btn full">Kostenfreies Erstgespräch anfragen</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Steuerkanzlei Robert Bauer</strong><br />
+        Burgweg 6 · 64380 Roßdorf<br />
+        Telefon: 06154 603360 · Mobil: 0151 61053084<br />
+        E-Mail: info@bauer-steuerberater.com
+      </div>
+      <div class="demo-note">
+        <strong>Hinweis:</strong> Diese Seite ist ein unverbindlicher Design- und Sicherheitsentwurf von <strong>Tomesch Digital</strong> (Alte Bahnhofstraße 57, Roßdorf) – statisch gehostet, HTTPS-verschlüsselt und ohne laufende Baukasten-Gebühren.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
