@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Gasthaus Südhessen · Muster-Website von Tomesch Digital</title>
+  <style>
+    :root {
+      --bg: #1c1917;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #b45309;
+      --accent-dark: #92400e;
+      --light-bg: #fafaf9;
+      --border: #e7e5e4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--light-bg);
+      line-height: 1.55;
+    }
+    .demo-bar {
+      background: #0c0a09;
+      color: #fafaf9;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .demo-bar a { color: #fbbf24; font-weight: 600; text-decoration: underline; }
+    header { background: var(--bg); color: #fff; padding: 16px 20px; position: sticky; top: 0; z-index: 50; }
+    .nav { max-width: 1060px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.3px; }
+    .logo span { color: #fbbf24; }
+    .call-btn { background: var(--accent); color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+    .hero { background: linear-gradient(135deg, #1c1917 0%, #292524 100%); color: #fff; padding: 54px 20px 64px; }
+    .container { max-width: 1060px; margin: 0 auto; }
+    .badge { display: inline-block; background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.2; margin-bottom: 16px; max-width: 720px; }
+    .hero p { color: #d6d3d1; font-size: 1.05rem; max-width: 640px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #fff; text-decoration: none; padding: 14px 22px; border-radius: 10px; font-weight: 700; border: none; cursor: pointer; font-size: 1rem; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; padding: 14px 22px; border-radius: 10px; font-weight: 600; border: 1px solid rgba(255,255,255,0.25); }
+    section { padding: 52px 20px; }
+    h2 { font-size: 1.65rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; box-shadow: 0 2px 8px rgba(28, 25, 23, 0.04); }
+    .card h3 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent-dark); }
+    .menu-item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.94rem; }
+    .menu-item:last-child { border-bottom: none; }
+    .price { font-weight: 700; white-space: nowrap; }
+    .trust-bar { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 26px 20px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; text-align: center; }
+    .trust-item strong { display: block; font-size: 1.05rem; color: var(--text); }
+    .trust-item span { font-size: 0.88rem; color: var(--muted); }
+    .form-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 28px; max-width: 680px; margin: 0 auto; box-shadow: 0 6px 20px rgba(28, 25, 23, 0.06); }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 1rem; font-family: inherit; }
+    footer { background: var(--bg); color: #a8a29e; padding: 32px 20px; font-size: 0.88rem; }
+    footer strong { color: #fff; }
+    footer a { color: #e7e5e4; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-bar">
+    Unverbindliches Design-Muster von <strong>Tomesch Digital (Roßdorf)</strong> · Festpreis ab 890 € ·
+    <a href="https://tomesch-digital.de">Zurück zum Angebot</a>
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="logo">GASTHAUS <span>MUSTER</span></div>
+      <a href="tel:+49615400000" class="call-btn">🍽️ 06154 / 00 00 0</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Frische Küche · Biergarten · Familienfeiern</div>
+      <h1>Regionale &amp; saisonale Küche – frisch zubereitet in gemütlicher Atmosphäre</h1>
+      <p>Ob Mittagstisch, Abendessen mit Freunden oder Ihre nächste Familienfeier: Reservieren Sie Ihren Tisch bequem online oder bestellen Sie zum Abholen.</p>
+      <div class="hero-actions">
+        <a href="#reservierung" class="btn-primary">Tisch in 30 Sek. reservieren</a>
+        <a href="#speisekarte" class="btn-secondary">Speisekarte ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-bar">
+    <div class="container trust-grid">
+      <div class="trust-item"><strong>Öffnungszeiten</strong><span>Di – So · 11:30–14:30 &amp; 17:30–22:30</span></div>
+      <div class="trust-item"><strong>Mittagstisch</strong><span>Di – Fr · Wechselnde Gerichte ab 10,90 €</span></div>
+      <div class="trust-item"><strong>Biergarten &amp; Saal</strong><span>Platz für Feiern bis 60 Personen</span></div>
+      <div class="trust-item"><strong>Abholservice</strong><span>Alle Hauptgerichte auch zum Mitnehmen</span></div>
+    </div>
+  </section>
+
+  <section id="speisekarte">
+    <div class="container">
+      <h2>Auszug aus unserer Speisekarte</h2>
+      <p class="sub">Ohne lästiges PDF-Zoomen – direkt auf dem Smartphone lesbar.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>🥗 Vorspeisen &amp; Salate</h3>
+          <div class="menu-item"><span>Hausgemachte Rinderkraftbrühe mit Flädle</span><span class="price">6,50 €</span></div>
+          <div class="menu-item"><span>Bunter Marktsalat mit gebratenen Putenstreifen</span><span class="price">13,90 €</span></div>
+          <div class="menu-item"><span>Gebackener Schafskäse mit Kräuterbaguette</span><span class="price">11,50 €</span></div>
+        </div>
+        <div class="card">
+          <h3>🥩 Klassiker &amp; Hauptgerichte</h3>
+          <div class="menu-item"><span>Wiener Schnitzel vom Kalb mit Bratkartoffeln</span><span class="price">21,50 €</span></div>
+          <div class="menu-item"><span>Rumpsteak (250 g) mit Kräuterbutter &amp; Pommes</span><span class="price">26,90 €</span></div>
+          <div class="menu-item"><span>Kochkäs-Schnitzel nach Odenwälder Art</span><span class="price">17,50 €</span></div>
+        </div>
+        <div class="card">
+          <h3>🌱 Vegetarisch &amp; Desserts</h3>
+          <div class="menu-item"><span>Hausgemachte Käsespätzle mit Röstzwiebeln</span><span class="price">14,50 €</span></div>
+          <div class="menu-item"><span>Waldpilz-Risotto mit frisch gehobeltem Parmesan</span><span class="price">15,90 €</span></div>
+          <div class="menu-item"><span>Warmer Apfelstrudel mit Vanilleeis</span><span class="price">7,50 €</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservierung" style="background: #f5f5f4;">
+    <div class="container">
+      <div class="form-box">
+        <h2>Tischreservierung &amp; Veranstaltungsanfrage</h2>
+        <p class="sub">Einfach Datum und Personenzahl wählen – wir bestätigen Ihnen den Tisch kurzfristig.</p>
+        <form onsubmit="alert('Muster-Funktion: Auf der fertigen Kunden-Website wird diese Reservierung direkt an das Restaurant gesendet.'); return false;">
+          <div class="form-group">
+            <label for="persons">Anzahl Personen</label>
+            <select id="persons">
+              <option>2 Personen</option>
+              <option>3 Personen</option>
+              <option>4 Personen</option>
+              <option>5–8 Personen</option>
+              <option>Feier / Gruppe ab 9 Personen</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">Wunschdatum &amp; Uhrzeit</label>
+            <input type="text" id="date" placeholder="z. B. Freitag, 19:00 Uhr" required />
+          </div>
+          <div class="form-group">
+            <label for="customer">Ihr Name &amp; Telefonnummer</label>
+            <input type="text" id="customer" placeholder="Familie Becker · 0171 / ..." required />
+          </div>
+          <div class="form-group">
+            <label for="notes">Besondere Wünsche (optional)</label>
+            <textarea id="notes" rows="2" placeholder="z. B. Tisch im Biergarten, Kinderstuhl..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Tisch unverbindlich anfragen</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Gasthaus Südhessen (Muster)</strong> · Musterstraße 14 · 64380 Roßdorf · Tel. 06154 / 00 00 0</p>
+      <p style="margin-top: 8px;">Design-Muster erstellt von <a href="https://tomesch-digital.de">Tomesch Digital (Roßdorf)</a> · <a href="https://tomesch-digital.de">Impressum</a> · <a href="https://tomesch-digital.de">Datenschutz</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
